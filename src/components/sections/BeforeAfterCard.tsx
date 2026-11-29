@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { href, type Locale } from "@/i18n/config";
+import { getUI } from "@/i18n/ui";
+import type { beforeAfter } from "@/data/content";
+import { BeforeAfterSlider } from "@/components/media/BeforeAfterSlider";
+import { TiltCard } from "@/components/ui/TiltCard";
+import { cn } from "@/lib/utils";
+
+type Item = (typeof beforeAfter)[number];
+
+/** A case as a glass slab: the comparison on top, what it is and a link to the procedure underneath. */
+export function BeforeAfterCard({ item, locale, feature = false }: { item: Item; locale: Locale; feature?: boolean }) {
+  const ui = getUI(locale);
+  const labels = { before: ui.common.before, after: ui.common.after, hint: ui.common.compareHint, compare: `${ui.common.compareLabel}: ${item.title[locale]}` };
+
+  return (
+    <TiltCard max={feature ? 2.5 : 4} className="h-full rounded-[2rem]">
+      <div className={cn("glass-slab relative flex h-full rounded-[2rem] p-2.5", feature ? "flex-col lg:flex-row" : "flex-col")}>
+        <span aria-hidden className="sheen" />
+        <BeforeAfterSlider
+          before={item.before}
+          after={item.after}
+          alt={item.title[locale]}
+          rtl={locale === "ar"}
+          labels={labels}
+          className={cn("shrink-0 rounded-[1.6rem]", feature ? "aspect-[4/3] lg:aspect-auto lg:min-h-[26rem] lg:w-[58%]" : "aspect-[4/5]")}
+        />
+        <div className={cn("flex flex-1 flex-col p-5", feature && "lg:justify-center lg:p-10")}>
+          <h3 className={cn("font-extrabold leading-snug text-plum-900", feature ? "text-2xl sm:text-3xl" : "text-xl")}>{item.title[locale]}</h3>
+          <p className={cn("mt-2.5 text-plum-600", feature && "text-lg")}>{item.text[locale]}</p>
+          <Link
+            href={href(locale, `/services/${item.service}`)}
+            className={cn("group/l flex items-center justify-between gap-3 pt-5 font-bold text-brand-700", feature ? "mt-6" : "mt-auto")}
+          >
+            {ui.common.viewProcedure}
+            <span aria-hidden className="orb orb-on size-10 group-hover/l:rotate-45 rtl:-scale-x-100 rtl:group-hover/l:-rotate-45">
+              <ArrowUpRight className="size-[1.15rem]" />
+            </span>
+          </Link>
+        </div>
+      </div>
+    </TiltCard>
+  );
+}

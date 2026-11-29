@@ -1,0 +1,96 @@
+import Link from "next/link";
+import { Clock, MapPin, Phone } from "lucide-react";
+import { href, type Locale } from "@/i18n/config";
+import { getUI } from "@/i18n/ui";
+import { site, whatsappLink } from "@/data/site";
+import { services } from "@/data/services";
+import { Logo } from "./Logo";
+import { ArcMotif } from "@/components/ui/Decor";
+import { SocialLinks } from "./SocialLinks";
+
+export function Footer({ locale }: { locale: Locale }) {
+  const ui = getUI(locale);
+  const year = new Date().getFullYear();
+  const quick = [
+    ["/", ui.nav.home],
+    ["/about", ui.nav.about],
+    ["/services", ui.nav.services],
+    ["/reviews", ui.nav.reviews],
+    ["/before-after", ui.nav.beforeAfter],
+    ["/videos", ui.nav.videos],
+    ["/articles", ui.nav.articles],
+    ["/contact", ui.nav.contact],
+  ] as const;
+
+  return (
+    <footer className="surface-dark cv-auto relative isolate mt-24 overflow-hidden rounded-t-[2.5rem] sm:rounded-t-[3.5rem]">
+      <div aria-hidden className="absolute inset-0 -z-10 grid-lines opacity-50" />
+      <ArcMotif className="absolute -end-40 -top-40 -z-10 w-[36rem] opacity-60" />
+
+      <div className="container-x pb-10 pt-20">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Logo locale={locale} />
+            <p className="mt-6 max-w-sm text-canvas/65">{ui.footer.about}</p>
+            <SocialLinks className="mt-6" />
+          </div>
+
+          <nav aria-label={ui.footer.quick} className="lg:col-span-2">
+            <h2 className="text-sm font-extrabold uppercase tracking-wider text-sage-300">{ui.footer.quick}</h2>
+            <ul className="mt-5 grid gap-2.5">
+              {quick.map(([p, label]) => (
+                <li key={p}>
+                  <Link href={href(locale, p)} className="text-canvas/70 transition-colors hover:text-white">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={ui.footer.services} className="lg:col-span-3">
+            <h2 className="text-sm font-extrabold uppercase tracking-wider text-sage-300">{ui.footer.services}</h2>
+            <ul className="mt-5 grid gap-2.5">
+              {services.slice(0, 7).map((s) => (
+                <li key={s.slug}>
+                  <Link href={href(locale, `/services/${s.slug}`)} className="text-canvas/70 transition-colors hover:text-white">
+                    {s.title[locale]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="lg:col-span-3">
+            <h2 className="text-sm font-extrabold uppercase tracking-wider text-sage-300">{ui.footer.clinics}</h2>
+            <ul className="mt-5 grid gap-5">
+              {site.clinics.map((c) => (
+                <li key={c.id} className="text-canvas/70">
+                  <p className="font-bold text-canvas">{c.name[locale]}</p>
+                  <p className="mt-1 flex items-start gap-2 text-sm"><MapPin className="mt-1 size-4 shrink-0 text-sage-300" />{c.address[locale]}</p>
+                  <p className="mt-1 flex items-start gap-2 text-sm"><Clock className="mt-1 size-4 shrink-0 text-sage-300" />{c.hours[locale]}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <a href={`tel:${site.phone.tel}`} className="btn btn-light inline-flex h-11 items-center gap-2 rounded-full px-4 font-bold" dir="ltr">
+                <Phone className="size-4 text-sage-300" />
+                {site.phone.display}
+              </a>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-light inline-flex h-11 items-center gap-2 rounded-full px-4 font-bold">
+                {ui.common.whatsapp}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-canvas/50 md:flex-row md:items-center md:justify-between">
+          <p>
+            © {year} {site.name[locale]} — {ui.footer.rights}
+          </p>
+          <p>{ui.footer.disclaimer}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
