@@ -156,7 +156,7 @@ const HERO_FIELDS: FieldDef[] = [
     type: "group",
     label: "بنر الصفحة (Hero)",
     fields: [
-      { type: "image", key: "hero_image_url", label: "صورة الدكتور في البنر", aspect: "aspect-[4/5]", folder: "heroes", hint: "بورتريه عمودي بخلفية استوديو. تظهر داخل إطار الزجاج." },
+      { type: "image", key: "hero_image_url", label: "صورة الدكتور في البنر (بعرض البنر كله)", aspect: "aspect-[16/7]", folder: "heroes", hint: "صورة أفقية عريضة (مثلاً 1920×900) والدكتور في المنتصف. جهة النص (يمين في العربي / يسار في الإنجليزي) تُترك فاضية. بتتغطّي بتدرّج داكن لوضوح النص." },
       { type: "bi", key: "eyebrow", label: "العنوان الصغير فوق العنوان" },
       { type: "bi", key: "title", label: "العنوان الرئيسي", required: true },
       { type: "bitextarea", key: "subtitle", label: "النص التعريفي (سطران)", rows: 3 },

@@ -46,11 +46,21 @@ export function PageHero({
   return (
     <section className="surface-dark relative isolate flex min-h-[78svh] items-end overflow-hidden pb-16 pt-36 sm:pb-20 lg:min-h-[72svh] lg:items-center">
       <JsonLd data={breadcrumbLd(crumbs, locale)} />
+      {image && (
+        <>
+          {/* the doctor, full width of the hero (object-cover / centred); text stays on the start side */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 size-full object-cover object-center" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-plum-950/90 via-plum-950/55 to-plum-950/25 lg:hidden" />
+          <div aria-hidden className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-plum-950/90 via-plum-950/55 via-[45%] to-transparent to-[72%] rtl:bg-gradient-to-l lg:block" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-plum-950/70 to-transparent" />
+        </>
+      )}
       <Ambient tone="dark" className="-z-10" />
-      <ArcMotif draw className="absolute -start-40 -top-40 -z-10 w-[34rem] opacity-50" />
+      {!image && <ArcMotif draw className="absolute -start-40 -top-40 -z-10 w-[34rem] opacity-50" />}
 
       <div className="container-x grid items-center gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-8">
+        <div className={image ? "lg:col-span-5" : "lg:col-span-8"}>
           <nav aria-label="Breadcrumb" className="fade-up mb-7" style={{ ["--d" as string]: "0ms" }}>
             <ol className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-canvas/55">
               {crumbs.map((c, i) => (
@@ -91,7 +101,7 @@ export function PageHero({
         </div>
 
         {/* stacked 3D glass panels */}
-        <div aria-hidden className="fade-up relative hidden h-[22rem] lg:col-span-4 lg:block [perspective:1200px]" style={{ ["--d" as string]: "250ms" }}>
+        <div aria-hidden className={"fade-up relative hidden h-[22rem] lg:col-span-4 [perspective:1200px]" + (image ? "" : " lg:block")} style={{ ["--d" as string]: "250ms" }}>
           <div className="absolute inset-0 [transform:rotateY(-26deg)_rotateX(12deg)] [transform-style:preserve-3d] rtl:[transform:rotateY(26deg)_rotateX(12deg)]">
             <div className="absolute inset-x-10 inset-y-4 [transform:translateZ(-90px)]">
               <div className="glass-dark size-full animate-float rounded-[2rem] opacity-60 [animation-delay:-2s]" />

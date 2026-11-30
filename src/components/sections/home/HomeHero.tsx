@@ -34,11 +34,21 @@ export function HomeHero({ locale }: { locale: Locale }) {
 
   return (
     <section className="surface-dark relative isolate flex min-h-[100svh] items-center overflow-hidden pb-20 pt-32 lg:pt-28">
+      {portrait && (
+        <>
+          {/* the doctor, full width of the hero (object-cover / centred); text stays on the start side */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={portrait} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 size-full object-cover object-center" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-plum-950/90 via-plum-950/55 to-plum-950/25 lg:hidden" />
+          <div aria-hidden className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-plum-950/90 via-plum-950/55 via-[45%] to-transparent to-[72%] rtl:bg-gradient-to-l lg:block" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-plum-950/70 to-transparent" />
+        </>
+      )}
       <Ambient tone="dark" className="-z-10" />
 
       <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
         {/* Copy */}
-        <div className="lg:col-span-6 xl:col-span-6">
+        <div className={portrait ? "lg:col-span-5" : "lg:col-span-6"}>
           {p.eyebrow[locale] && (
             <p className="fade-up mb-5 inline-flex rounded-full border border-white/15 bg-white/8 px-4 py-1.5 text-sm font-bold text-sage-300" style={{ ["--d" as string]: "0ms" }}>
               {p.eyebrow[locale]}
@@ -79,7 +89,8 @@ export function HomeHero({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        {/* 3D stage */}
+        {/* 3D stage (only while no hero photo has been uploaded) */}
+        {!portrait && (
         <div className="fade-up lg:col-span-6" style={{ ["--d" as string]: "300ms" }}>
           <HeroStage>
             {/* orbit rings */}
@@ -147,6 +158,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
             </div>
           </HeroStage>
         </div>
+        )}
       </div>
 
       {/* scroll cue */}
