@@ -14,6 +14,9 @@ ErrorDocument 404 /404.html
   # Root → Arabic home (proper 301 for SEO)
   RewriteRule ^$ /ar/ [R=301,L]
 
+  # The dashboard lives at /admin/ (a real static page: out/admin/index.html).
+  # /admin and /ar/about etc. get their trailing slash from the rule below, so direct navigation never 404s.
+
   # Add the trailing slash to page URLs (/ar/about → /ar/about/)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_URI} !/$

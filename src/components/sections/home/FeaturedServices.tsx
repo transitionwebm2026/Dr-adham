@@ -1,8 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
-import { featuredServices, headings } from "@/data/content";
+import { useCmsData, useLinks } from "@/hooks/useCmsData";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { Visual } from "@/components/ui/Visual";
@@ -18,7 +20,10 @@ import { cn } from "@/lib/utils";
  */
 export function FeaturedServices({ locale }: { locale: Locale }) {
   const ui = getUI(locale);
+  const { headings, services } = useCmsData();
+  const links = useLinks(locale);
   const h = headings.featured;
+  const featuredServices = (services.some((s) => s.featured) ? services.filter((s) => s.featured) : services).slice(0, 3);
   const tones = ["teal", "plum", "mix"] as const;
 
   return (
@@ -36,7 +41,7 @@ export function FeaturedServices({ locale }: { locale: Locale }) {
                 <span aria-hidden className="stack-layer stack-layer-2" />
                 <span aria-hidden className="stack-layer stack-layer-1" />
 
-                <Link href={href(locale, `/services/${s.slug}`)} className="glass-slab relative block h-full rounded-[2.25rem] p-3">
+                <Link href={links.service(s.slug)} className="glass-slab relative block h-full rounded-[2.25rem] p-3">
                   <span aria-hidden className="sheen" />
 
                   <div className="relative aspect-[4/3.2] overflow-hidden rounded-[1.75rem]">

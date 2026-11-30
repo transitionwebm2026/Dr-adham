@@ -1,8 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { href, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
-import { headings, services } from "@/data/content";
+import { useCmsData, useLinks } from "@/hooks/useCmsData";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { Icon } from "@/components/ui/Icon";
@@ -16,6 +18,8 @@ import { cn, pad2 } from "@/lib/utils";
  */
 export function ServicesBento({ locale }: { locale: Locale }) {
   const ui = getUI(locale);
+  const { headings, services } = useCmsData();
+  const links = useLinks(locale);
   const h = headings.specialties;
   const layout: Record<number, string> = {
     0: "md:col-span-2 lg:row-span-2",
@@ -30,7 +34,7 @@ export function ServicesBento({ locale }: { locale: Locale }) {
         <RevealGroup className="mt-14 grid grid-flow-dense gap-5 md:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
           {services.map((s, i) => {
             const feature = i === 0 || i === 8;
-            const link = href(locale, `/services/${s.slug}`);
+            const link = links.service(s.slug);
 
             if (feature) {
               return (

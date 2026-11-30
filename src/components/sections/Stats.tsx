@@ -1,5 +1,7 @@
+"use client";
+
 import type { Locale } from "@/i18n/config";
-import { marqueeWords, stats } from "@/data/content";
+import { useCmsData } from "@/hooks/useCmsData";
 import { Odometer } from "@/components/motion/Odometer";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -11,6 +13,7 @@ import { cn } from "@/lib/utils";
  * The dials sit at alternating heights so the row reads as a wave, not a table.
  */
 export function Stats({ locale, eyebrow, title }: { locale: Locale; eyebrow?: string; title?: string }) {
+  const { marqueeWords, stats } = useCmsData();
   const words = [...marqueeWords, ...marqueeWords];
   return (
     <section className="surface-dark cv-auto relative isolate overflow-hidden py-20 sm:py-24">

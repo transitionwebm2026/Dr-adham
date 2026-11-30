@@ -6,7 +6,7 @@ import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { href, type Locale } from "@/i18n/config";
 import type { UI } from "@/i18n/ui";
-import { site, whatsappLink } from "@/data/site";
+import { useCmsData, useLinks } from "@/hooks/useCmsData";
 import { cn, pad2 } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { LanguageToggle } from "./LanguageToggle";
@@ -15,6 +15,8 @@ import { FacebookIcon, WhatsappIcon } from "@/components/ui/SocialIcons";
 
 export function Navbar({ locale, ui }: { locale: Locale; ui: UI["nav"] }) {
   const pathname = usePathname() || "";
+  const { site } = useCmsData();
+  const lk = useLinks(locale);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -62,16 +64,18 @@ export function Navbar({ locale, ui }: { locale: Locale; ui: UI["nav"] }) {
     };
   }, [open]);
 
+  const nl = (path: string, fallback: string) => site.navLabels[path]?.[locale] || fallback;
   const links = [
-    { path: "/", label: ui.home },
-    { path: "/about", label: ui.about },
-    { path: "/services", label: ui.services },
-    { path: "/reviews", label: ui.reviews },
-    { path: "/before-after", label: ui.beforeAfter },
-    { path: "/videos", label: ui.videos },
-    { path: "/articles", label: ui.articles },
-    { path: "/contact", label: ui.contact },
+    { path: "/", label: nl("/", ui.home) },
+    { path: "/about", label: nl("/about", ui.about) },
+    { path: "/services", label: nl("/services", ui.services) },
+    { path: "/reviews", label: nl("/reviews", ui.reviews) },
+    { path: "/before-after", label: nl("/before-after", ui.beforeAfter) },
+    { path: "/videos", label: nl("/videos", ui.videos) },
+    { path: "/articles", label: nl("/articles", ui.articles) },
+    { path: "/contact", label: nl("/contact", ui.contact) },
   ];
+  const bookLabel = site.navCta[locale] || ui.book;
   // the menu button sits at the inline-end: left in Arabic, right in English
   const origin = locale === "ar" ? "8% 5%" : "92% 5%";
   const norm = (p: string) => p.replace(/\/+$/, "");
@@ -129,7 +133,7 @@ export function Navbar({ locale, ui }: { locale: Locale; ui: UI["nav"] }) {
             <LanguageToggle locale={locale} label={ui.switchLabel} />
             <span className="hidden sm:block">
               <Button href={href(locale, "/contact")} variant="sage" size="sm">
-                {ui.book}
+                {bookLabel}
               </Button>
             </span>
             <button
@@ -191,18 +195,20 @@ export function Navbar({ locale, ui }: { locale: Locale; ui: UI["nav"] }) {
 
         <div className="mt-auto grid gap-3 pt-10">
           <Button href={href(locale, "/contact")} variant="sage" size="lg" className="w-full justify-between">
-            {ui.book}
+            {bookLabel}
           </Button>
           <div className="flex items-center gap-3">
-            <a href={`tel:${site.phone.tel}`} className="btn btn-light flex h-12 flex-1 items-center justify-center gap-2 rounded-full font-bold" dir="ltr">
+            <a href={lk.tel} className="btn btn-light flex h-12 flex-1 items-center justify-center gap-2 rounded-full font-bold" dir="ltr">
               <Phone className="size-4" /> {site.phone.display}
             </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="btn btn-light grid size-12 place-items-center rounded-full">
+            <a href={lk.whatsapp()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="btn btn-light grid size-12 place-items-center rounded-full">
               <WhatsappIcon />
             </a>
-            <a href={site.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="btn btn-light grid size-12 place-items-center rounded-full">
-              <FacebookIcon />
-            </a>
+            {site.socials.facebook && (
+              <a href={site.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="btn btn-light grid size-12 place-items-center rounded-full">
+                <FacebookIcon />
+              </a>
+            )}
           </div>
         </div>
       </div>

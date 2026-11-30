@@ -2,44 +2,44 @@
 
 /* ───────────────────────── Design tokens ───────────────────────── */
 @theme {
-  /* Primary — Steel Blue #6792bf (500) */
-  --color-brand-50: #eaeff6;
-  --color-brand-100: #d4e0ed;
-  --color-brand-200: #b0c6dd;
-  --color-brand-300: #8dacce;
-  --color-brand-400: #7098c2;
-  --color-brand-500: #6792bf;
-  --color-brand-600: #49719c;
-  --color-brand-700: #3b587d;
-  --color-brand-800: #2f4360;
-  --color-brand-900: #253046;
-  --color-brand-950: #1a202e;
+  /* Primary — Deep Teal #2B666A (600) */
+  --color-brand-50: #eef6f6;
+  --color-brand-100: #d6e9e9;
+  --color-brand-200: #aed2d3;
+  --color-brand-300: #80b5b7;
+  --color-brand-400: #52989b;
+  --color-brand-500: #3a8084;
+  --color-brand-600: #2b666a;
+  --color-brand-700: #235356;
+  --color-brand-800: #1c4244;
+  --color-brand-900: #173436;
+  --color-brand-950: #0d1f21;
 
-  /* Secondary — Aubergine #231824 (900) */
-  --color-plum-50: #f6f3f6;
-  --color-plum-100: #ede8ed;
-  --color-plum-200: #d8cfd8;
-  --color-plum-300: #b2a2b3;
-  --color-plum-400: #89748b;
-  --color-plum-500: #6c5a6d;
-  --color-plum-600: #554356;
-  --color-plum-700: #453347;
-  --color-plum-800: #352636;
-  --color-plum-900: #231824;
-  --color-plum-950: #150e16;
+  /* Secondary — Aubergine #281B2A (900) */
+  --color-plum-50: #f7f3f8;
+  --color-plum-100: #ede8ef;
+  --color-plum-200: #d9cfdb;
+  --color-plum-300: #b3a3b6;
+  --color-plum-400: #8a758d;
+  --color-plum-500: #6d5a70;
+  --color-plum-600: #564358;
+  --color-plum-700: #463349;
+  --color-plum-800: #38283b;
+  --color-plum-900: #281b2a;
+  --color-plum-950: #170f19;
 
-  /* Accent — Ice blue, derived from the primary (kept under the old "sage" name so every page follows) */
-  --color-sage-50: #f4f7fb;
-  --color-sage-100: #e9eff7;
-  --color-sage-200: #d3e0ee;
-  --color-sage-300: #bad0e8;
-  --color-sage-400: #9fbcdb;
-  --color-sage-500: #86a7cb;
-  --color-sage-600: #6b93bd;
-  --color-sage-700: #49719c;
+  /* Accent — Soft Sage #C8CDAF (300) */
+  --color-sage-50: #f7f8f1;
+  --color-sage-100: #eef0e2;
+  --color-sage-200: #dfe3cb;
+  --color-sage-300: #c8cdaf;
+  --color-sage-400: #b3b995;
+  --color-sage-500: #9ea47c;
+  --color-sage-600: #858c64;
+  --color-sage-700: #6a704f;
 
-  --color-canvas: #f5f7fa;
-  --color-ink: #231824;
+  --color-canvas: #f7f9f8;
+  --color-ink: #281b2a;
 
   --font-sans: var(--font-cairo), "Cairo", system-ui, sans-serif;
 
@@ -57,12 +57,12 @@
 /* Channel triplets for translucent colours: rgb(var(--c-brand) / 0.4).
    Change the brand colours here and every glow / shadow / gradient follows. */
 :root {
-  --c-brand: 103 146 191; /* #6792bf — primary */
-  --c-brand-deep: 73 113 156; /* #49719c */
-  --c-glow: 112 152 194; /* #7098c2 */
-  --c-accent: 186 208 232; /* #bad0e8 */
-  --c-accent-lt: 211 224 238; /* #d3e0ee */
-  --c-plum: 35 24 36; /* #231824 — secondary */
+  --c-brand: 43 102 106; /* #2b666a — primary */
+  --c-brand-deep: 35 83 86; /* #235356 */
+  --c-glow: 82 152 155; /* #52989b */
+  --c-accent: 200 205 175; /* #c8cdaf — accent */
+  --c-accent-lt: 223 227 203; /* #dfe3cb */
+  --c-plum: 40 27 42; /* #281b2a — secondary */
   --sx: -56px; /* slide-in offset: from the inline-start side */
 }
 [dir="rtl"] {
@@ -217,7 +217,7 @@
       0 18px 28px -20px rgb(0 0 0 / 0.6);
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    background: linear-gradient(155deg, rgb(48 40 62 / 0.95), rgb(var(--c-plum) / 0.95));
+    background: linear-gradient(155deg, rgb(58 41 62 / 0.95), rgb(var(--c-plum) / 0.95));
   }
 }
 
@@ -506,10 +506,10 @@
     background:
       radial-gradient(120% 80% at 85% 10%, rgb(var(--c-brand-deep) / 0.55), transparent 60%),
       radial-gradient(90% 70% at 10% 90%, rgb(var(--c-brand-deep) / 0.35), transparent 60%),
-      linear-gradient(160deg, #1a121b 0%, #231824 45%, #1f2a40 100%);
-    color: rgb(245 247 250 / 0.78);
+      linear-gradient(160deg, #1b121c 0%, #281b2a 45%, #123234 100%);
+    color: rgb(247 249 248 / 0.78);
   }
-  .surface-dark h1, .surface-dark h2, .surface-dark h3 { color: #f5f7fa; }
+  .surface-dark h1, .surface-dark h2, .surface-dark h3 { color: #f7f9f8; }
 
   /* Gradient text */
   .text-gradient {
@@ -519,7 +519,7 @@
     color: transparent;
   }
   .text-gradient-light {
-    background: linear-gradient(100deg, #f5f7fa 10%, var(--color-sage-300) 60%, var(--color-brand-300));
+    background: linear-gradient(100deg, #f7f9f8 10%, var(--color-sage-300) 60%, var(--color-brand-300));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -593,12 +593,12 @@
 
   /* Primary — the brand blue face with aubergine type (the two brand colours together) */
   .btn-primary {
-    --edge-c: #2f4360;
+    --edge-c: #173436;
     color: var(--color-plum-900);
-    background: linear-gradient(180deg, #86a9cf 0%, #6792bf 48%, #5a85b1 100%);
+    background: linear-gradient(180deg, #3f8a8f 0%, #2b666a 48%, #245659 100%);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.65),
-      inset 0 -3px 6px rgb(31 53 82 / 0.28),
+      inset 0 -3px 6px rgb(13 31 33 / 0.32),
       0 var(--edge) 0 0 var(--edge-c),
       0 calc(var(--edge) + 14px) 26px -8px rgb(var(--c-brand-deep) / 0.7);
   }
@@ -631,12 +631,12 @@
   }
   /* Sage (ice) — the hero CTA on dark */
   .btn-sage {
-    --edge-c: #5f87b1;
+    --edge-c: #8f9670;
     color: var(--color-plum-900);
-    background: linear-gradient(180deg, #e3ecf6 0%, #bad0e8 52%, #a2bfdd 100%);
+    background: linear-gradient(180deg, #e6e9d6 0%, #c8cdaf 52%, #b2b88f 100%);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.85),
-      inset 0 -3px 6px rgb(73 113 156 / 0.25),
+      inset 0 -3px 6px rgb(106 112 79 / 0.3),
       0 var(--edge) 0 0 var(--edge-c),
       0 calc(var(--edge) + 14px) 30px -8px rgb(var(--c-accent) / 0.5);
   }
@@ -698,7 +698,7 @@
   }
 
   /* ───────── Odometer ───────── */
-  .odo { display: inline-flex; align-items: flex-start; line-height: 1; font-weight: 900; color: #f5f7fa; }
+  .odo { display: inline-flex; align-items: flex-start; line-height: 1; font-weight: 900; color: #f7f9f8; }
   .odo-row { display: inline-flex; align-items: flex-start; height: 1em; }
   .odo-col {
     display: block;
@@ -797,7 +797,7 @@
       background:
         radial-gradient(90% 70% at 100% 0%, rgb(var(--c-brand-deep) / 0.6), transparent 60%),
         radial-gradient(70% 60% at 0% 100%, rgb(var(--c-brand-deep) / 0.3), transparent 60%),
-        linear-gradient(160deg, #1a121b 0%, #231824 50%, #1f2a40 100%);
+        linear-gradient(160deg, #1b121c 0%, #281b2a 50%, #123234 100%);
       box-shadow:
         inset 0 1.5px 0 rgb(255 255 255 / 0.22),
         0 2px 0 -1px rgb(var(--c-accent) / 0.3),

@@ -29,6 +29,7 @@ export function PageHero({
   crumbs,
   icon = "sparkles",
   meta,
+  image,
 }: {
   locale: Locale;
   eyebrow: string;
@@ -37,6 +38,8 @@ export function PageHero({
   crumbs: { name: string; path: string }[];
   icon?: IconName;
   meta?: ReactNode;
+  /** hero portrait from the CMS (page_heroes.hero_image_url); empty = branded icon panel */
+  image?: string;
 }) {
   const Chevron = locale === "ar" ? ChevronLeft : ChevronRight;
 
@@ -67,7 +70,12 @@ export function PageHero({
             </ol>
           </nav>
 
-          <h1 className="display mt-8 max-w-4xl text-[clamp(2.3rem,5.6vw,4.6rem)] text-canvas [perspective:800px]">
+          {eyebrow && (
+            <p className="fade-up mt-8 inline-flex rounded-full border border-white/15 bg-white/8 px-4 py-1.5 text-sm font-bold text-sage-300" style={{ ["--d" as string]: "60ms" }}>
+              {eyebrow}
+            </p>
+          )}
+          <h1 className="display mt-5 max-w-4xl text-[clamp(2.3rem,5.6vw,4.6rem)] text-canvas [perspective:800px]">
             <Words text={title} />
           </h1>
           {subtitle && (
@@ -93,10 +101,17 @@ export function PageHero({
             </div>
             <div className="absolute inset-x-2 inset-y-16 [transform:translateZ(50px)]">
               <div className="glass-slab-dark grid size-full animate-float place-items-center overflow-hidden rounded-[2rem]">
-                <div className="absolute inset-0 grid-lines opacity-60" />
-                <div className="relative grid size-28 place-items-center rounded-[2rem] bg-sage-300 text-plum-900 shadow-[0_0_60px_rgb(var(--c-accent)/0.35)]">
-                  <Icon name={icon} size={52} strokeWidth={1.4} />
-                </div>
+                {image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={image} alt="" width={480} height={520} decoding="async" className="absolute inset-0 size-full object-cover object-center" />
+                ) : (
+                  <>
+                    <div className="absolute inset-0 grid-lines opacity-60" />
+                    <div className="relative grid size-28 place-items-center rounded-[2rem] bg-sage-300 text-plum-900 shadow-[0_0_60px_rgb(var(--c-accent)/0.35)]">
+                      <Icon name={icon} size={52} strokeWidth={1.4} />
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>

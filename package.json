@@ -7,9 +7,11 @@
     "build": "next build && node scripts/postbuild.mjs",
     "start": "npx serve out",
     "brand": "node scripts/process-logo.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:schema": "tsx scripts/build-schema.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "lucide-react": "^1.84.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
@@ -22,6 +24,7 @@
     "@types/react-dom": "^19.3.0",
     "pngjs": "^7.0.0",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }
 }

@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
-import { formatDate, href, type Locale } from "@/i18n/config";
+import { formatDate, type Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
 import type { Article } from "@/data/articles";
+import { useLinks } from "@/hooks/useCmsData";
 import { Visual } from "@/components/ui/Visual";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +29,7 @@ export function ArticleCard({
   dark?: boolean;
 }) {
   const ui = getUI(locale);
+  const links = useLinks(locale);
   const feature = layout === "feature";
   const row = layout === "row";
 
@@ -64,7 +68,7 @@ export function ArticleCard({
         </div>
         <h3 className={cn("mt-3 font-extrabold leading-snug", dark ? "text-canvas" : "text-plum-900", feature ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl")}>
           <Link
-            href={href(locale, `/articles/${article.slug}`)}
+            href={links.article(article.slug)}
             className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-bottom bg-no-repeat transition-[background-size] duration-700 ease-[var(--ease-out-expo)] group-hover:bg-[length:100%_2px] after:absolute after:inset-0 after:content-['']"
           >
             {article.title[locale]}

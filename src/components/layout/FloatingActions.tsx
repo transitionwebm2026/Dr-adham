@@ -1,7 +1,9 @@
+"use client";
+
 import { Phone } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
-import { site, whatsappLink } from "@/data/site";
+import { useLinks } from "@/hooks/useCmsData";
 import { WhatsappIcon } from "@/components/ui/SocialIcons";
 
 /**
@@ -10,9 +12,10 @@ import { WhatsappIcon } from "@/components/ui/SocialIcons";
  */
 export function FloatingActions({ locale }: { locale: Locale }) {
   const ui = getUI(locale);
+  const links = useLinks(locale);
   const items = [
-    { href: whatsappLink(), label: ui.common.chatWhatsapp, external: true, color: "bg-[#25D366]", icon: <WhatsappIcon size={24} /> },
-    { href: `tel:${site.phone.tel}`, label: ui.common.callUs, external: false, color: "bg-brand-600", icon: <Phone className="size-[22px]" /> },
+    { href: links.whatsapp(), label: ui.common.chatWhatsapp, external: true, color: "bg-[#25D366]", icon: <WhatsappIcon size={24} /> },
+    { href: links.tel, label: ui.common.callUs, external: false, color: "bg-brand-600", icon: <Phone className="size-[22px]" /> },
   ];
 
   return (

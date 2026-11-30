@@ -1,17 +1,21 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { href, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
-import type { beforeAfter } from "@/data/content";
+import type { BeforeAfterItem } from "@/cms/types";
+import { useLinks } from "@/hooks/useCmsData";
 import { BeforeAfterSlider } from "@/components/media/BeforeAfterSlider";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { cn } from "@/lib/utils";
 
-type Item = (typeof beforeAfter)[number];
+type Item = BeforeAfterItem;
 
 /** A case as a glass slab: the comparison on top, what it is and a link to the procedure underneath. */
 export function BeforeAfterCard({ item, locale, feature = false }: { item: Item; locale: Locale; feature?: boolean }) {
   const ui = getUI(locale);
+  const links = useLinks(locale);
   const labels = { before: ui.common.before, after: ui.common.after, hint: ui.common.compareHint, compare: `${ui.common.compareLabel}: ${item.title[locale]}` };
 
   return (
@@ -30,7 +34,7 @@ export function BeforeAfterCard({ item, locale, feature = false }: { item: Item;
           <h3 className={cn("font-extrabold leading-snug text-plum-900", feature ? "text-2xl sm:text-3xl" : "text-xl")}>{item.title[locale]}</h3>
           <p className={cn("mt-2.5 text-plum-600", feature && "text-lg")}>{item.text[locale]}</p>
           <Link
-            href={href(locale, `/services/${item.service}`)}
+            href={links.service(item.service)}
             className={cn("group/l flex items-center justify-between gap-3 pt-5 font-bold text-brand-700", feature ? "mt-6" : "mt-auto")}
           >
             {ui.common.viewProcedure}

@@ -10,6 +10,7 @@ import { RevealObserver } from "@/components/motion/RevealObserver";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
+import { CmsProvider } from "@/cms/CmsProvider";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -23,7 +24,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#231824",
+  themeColor: "#281b2a",
   width: "device-width",
   initialScale: 1,
 };
@@ -55,10 +56,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         >
           {ui.nav.skip}
         </a>
-        <Navbar locale={locale} ui={ui.nav} />
-        <main id="main">{children}</main>
-        <Footer locale={locale} />
-        <FloatingActions locale={locale} />
+        <CmsProvider>
+          <Navbar locale={locale} ui={ui.nav} />
+          <main id="main">{children}</main>
+          <Footer locale={locale} />
+          <FloatingActions locale={locale} />
+        </CmsProvider>
         <RevealObserver />
       </body>
     </html>

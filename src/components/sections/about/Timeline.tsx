@@ -25,7 +25,7 @@ export function Timeline({ locale, items, stageLabel }: { locale: Locale; items:
                 className={cn(
                   "surface-dark edge relative isolate overflow-hidden rounded-[2rem] p-6 sm:rounded-[2.5rem] sm:p-10 lg:p-12",
                   "shadow-[0_2px_0_-1px_rgb(var(--c-accent)/0.3),0_-26px_44px_-30px_rgb(var(--c-plum)/0.75),0_46px_70px_-34px_rgb(var(--c-plum)/0.7)]",
-                  alt && "bg-[linear-gradient(160deg,#3b587d_0%,#253046_52%,#1a202e_100%)]",
+                  alt && "bg-[linear-gradient(160deg,#235356_0%,#173436_52%,#0d1f21_100%)]",
                 )}
               >
                 <span aria-hidden className="sheen" />

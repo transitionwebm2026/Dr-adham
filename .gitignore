@@ -8,3 +8,5 @@ next-env.d.ts
 
 # local Claude Code settings (machine-specific permissions)
 .claude/
+
+!.env.example

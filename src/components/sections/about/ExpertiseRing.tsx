@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
-import { href, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
+import { useLinks } from "@/hooks/useCmsData";
 import { Visual } from "@/components/ui/Visual";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +17,7 @@ const tones = ["teal", "plum", "mix"] as const;
  * keys) and the whole ring turns to bring it forward. Pure CSS 3D — the ring is one rotating element.
  */
 export function ExpertiseRing({ locale, items, learnMore, labels }: { locale: Locale; items: Item[]; learnMore: string; labels: { prev: string; next: string } }) {
+  const links = useLinks(locale);
   const n = items.length;
   const rtl = locale === "ar";
   const side = rtl ? -1 : 1;
@@ -69,7 +71,7 @@ export function ExpertiseRing({ locale, items, learnMore, labels }: { locale: Lo
               return (
                 <Link
                   key={it.slug}
-                  href={href(locale, `/services/${it.slug}`)}
+                  href={links.service(it.slug)}
                   tabIndex={front ? 0 : -1}
                   aria-hidden={front ? undefined : true}
                   onClick={(e: MouseEvent) => {

@@ -137,7 +137,7 @@ const markBox = bbox(src, 0, 672);
 const mark = crop(src, markBox);
 const markSq = squarePad(mark, 0.04);
 write(resize(markSq, 320, 320), path.join(OUT_BRAND, "logo-mark.png"));
-const light = lineArt(markSq, [245, 247, 250]);
+const light = lineArt(markSq, [247, 249, 248]);
 write(resize(light, 320, 320), path.join(OUT_BRAND, "logo-mark-light.png"));
 
 // 2) Full lockup (for schema / downloads)
@@ -149,15 +149,15 @@ write(resize(full, fw, Math.round((full.height / full.width) * fw)), path.join(O
 // 3) App icons (mark on canvas colour so it works on dark & light tabs)
 const lerp = (a, b, t) => Math.round(a + (b - a) * t);
 for (const [size, file] of [[192, "icon.png"], [180, "apple-icon.png"]]) {
-  const bg = solid(size, size, () => [245, 247, 250]);
+  const bg = solid(size, size, () => [247, 249, 248]);
   const inner = Math.round(size * 0.86);
   composite(bg, resize(markSq, inner, inner), Math.round((size - inner) / 2), Math.round((size - inner) / 2));
   write(bg, path.join(OUT_APP, file));
 }
 
-// 4) Open Graph image 1200x630: plum -> steel-blue gradient + light mark
+// 4) Open Graph image 1200x630: plum -> teal gradient + light mark
 const W = 1200, H = 630;
-const plum = [35, 24, 36], teal = [73, 113, 156];
+const plum = [40, 27, 42], teal = [43, 102, 106];
 const og = solid(W, H, (x, y) => {
   const t = Math.min(1, Math.max(0, (x / W) * 0.75 + (y / H) * 0.25));
   // soft radial glow on the right

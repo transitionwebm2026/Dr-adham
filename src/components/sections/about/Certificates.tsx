@@ -15,7 +15,7 @@ function CertificateArt({ cert, locale, big = false }: { cert: Cert; locale: Loc
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={cert.image} alt={cert.title[locale]} loading="lazy" className="size-full object-contain" />;
   return (
-    <div className="relative grid size-full place-items-center bg-[linear-gradient(150deg,#fbfcfd,#e9eff7)] p-[8%] text-center">
+    <div className="relative grid size-full place-items-center bg-[linear-gradient(150deg,#fbfcfa,#eef0e2)] p-[8%] text-center">
       <div aria-hidden className="absolute inset-[5%] rounded-[1rem] border-2 border-double border-sage-400/70" />
       <div className="relative">
         <span className={cn("orb orb-on mx-auto", big ? "size-20" : "size-12")}>

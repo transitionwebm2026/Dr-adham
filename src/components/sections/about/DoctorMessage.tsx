@@ -1,6 +1,8 @@
+"use client";
+
 import { Quote } from "lucide-react";
 import type { Locale } from "@/i18n/config";
-import { doctorMessage, headings, site } from "@/data/content";
+import { useCmsData } from "@/hooks/useCmsData";
 import { Ambient, ArcMotif } from "@/components/ui/Decor";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
@@ -8,6 +10,8 @@ import { TiltCard } from "@/components/ui/TiltCard";
 
 /** Portrait in a layered glass frame + a first-person message from the doctor. */
 export function DoctorMessage({ locale }: { locale: Locale }) {
+  const { doctorMessage, site } = useCmsData();
+  const portrait = doctorMessage.portrait || site.portrait;
   return (
     <section className="section relative isolate overflow-hidden">
       <Ambient className="-z-10" />
@@ -20,9 +24,9 @@ export function DoctorMessage({ locale }: { locale: Locale }) {
             <TiltCard dark className="surface-dark edge relative aspect-[4/5] overflow-hidden rounded-[2.75rem]">
               <div aria-hidden className="absolute inset-0 grid-lines opacity-60" />
               <ArcMotif className="absolute -end-16 -top-16 w-80 animate-spin-slow" />
-              {site.portrait ? (
+              {portrait ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={site.portrait} alt={site.name[locale]} loading="lazy" className="absolute inset-0 size-full object-cover" />
+                <img src={portrait} alt={site.name[locale]} loading="lazy" className="absolute inset-0 size-full object-cover" />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
