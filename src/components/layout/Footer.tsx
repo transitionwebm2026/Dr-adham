@@ -97,6 +97,26 @@ export function Footer({ locale }: { locale: Locale }) {
           </p>
           <p>{ui.footer.disclaimer}</p>
         </div>
+
+        <div className="mt-8 flex justify-center">
+          <a
+            href="https://transitioneg.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            dir="ltr"
+            aria-label="Transition — transitioneg.com"
+            className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-sage-200 via-sage-300 to-brand-300 py-1.5 pe-5 ps-5 text-plum-900 shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_14px_30px_-12px_rgb(var(--c-glow)/0.55)] ring-1 ring-white/20 transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+          >
+            <span className="text-sm font-extrabold">Transition</span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-plum-900 p-2 shadow-[0_6px_16px_-4px_rgb(0_0_0/0.5)] ring-1 ring-white/10 transition-transform duration-300 group-hover:scale-105">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/transition-logo.png" alt="Transition" width={160} height={160} loading="lazy" className="size-full object-contain" />
+            </span>
+            <span className="text-sm font-bold" dir={locale === "ar" ? "rtl" : "ltr"}>
+              {locale === "ar" ? "تصميم وتطوير" : "Design & Development"}
+            </span>
+          </a>
+        </div>
       </div>
     </footer>
   );
