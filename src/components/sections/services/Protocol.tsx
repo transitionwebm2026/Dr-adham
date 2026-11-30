@@ -1,7 +1,9 @@
+"use client";
+
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
-import { headings, protocol } from "@/data/content";
+import { useCmsData } from "@/hooks/useCmsData";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Ambient } from "@/components/ui/Decor";
 import { Icon } from "@/components/ui/Icon";
@@ -12,6 +14,7 @@ import { pad2 } from "@/lib/utils";
 /** Diagnostic protocol as a flow-chart: numbered glass steps connected by chevrons, ending in a CTA tile. */
 export function Protocol({ locale }: { locale: Locale }) {
   const ui = getUI(locale);
+  const { headings, protocol, pages } = useCmsData();
   const h = headings.protocol;
   const Arrow = locale === "ar" ? ChevronLeft : ChevronRight;
 
@@ -53,7 +56,7 @@ export function Protocol({ locale }: { locale: Locale }) {
             <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[2rem] bg-sage-300 p-7 text-plum-900">
               <Icon name="sparkles" size={34} />
               <div className="mt-8">
-                <p className="text-xl font-extrabold">{ui.cta.title}</p>
+                <p className="text-xl font-extrabold">{pages.services.ctaTitle[locale] || ui.cta.title}</p>
                 <div className="mt-5">
                   <Button href={href(locale, "/contact")} variant="primary" size="sm">
                     {ui.common.bookNow}

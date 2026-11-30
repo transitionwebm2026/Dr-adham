@@ -1,7 +1,9 @@
+"use client";
+
 import { Phone, ScanLine, ShieldCheck, Sparkles } from "lucide-react";
 import { href, formatNumber, type Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
-import { pages, site, stats } from "@/data/content";
+import { useCmsData, useLinks } from "@/hooks/useCmsData";
 import { Button } from "@/components/ui/Button";
 import { Ambient, ArcMotif } from "@/components/ui/Decor";
 import { SocialLinks } from "@/components/layout/SocialLinks";
@@ -24,8 +26,11 @@ function Words({ text, offset = 0 }: { text: string; offset?: number }) {
 
 export function HomeHero({ locale }: { locale: Locale }) {
   const ui = getUI(locale);
+  const { pages, site, stats } = useCmsData();
+  const links = useLinks(locale);
   const p = pages.home;
-  const years = stats[0];
+  const years = stats[0] ?? { value: 0, suffix: "", label: { ar: "", en: "" } };
+  const portrait = p.heroImage || site.portrait;
 
   return (
     <section className="surface-dark relative isolate flex min-h-[100svh] items-center overflow-hidden pb-20 pt-32 lg:pt-28">
@@ -34,8 +39,13 @@ export function HomeHero({ locale }: { locale: Locale }) {
       <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
         {/* Copy */}
         <div className="lg:col-span-6 xl:col-span-6">
+          {p.eyebrow[locale] && (
+            <p className="fade-up mb-5 inline-flex rounded-full border border-white/15 bg-white/8 px-4 py-1.5 text-sm font-bold text-sage-300" style={{ ["--d" as string]: "0ms" }}>
+              {p.eyebrow[locale]}
+            </p>
+          )}
           <h1 className="display text-[clamp(2.6rem,6.6vw,5.4rem)] text-canvas [perspective:800px]">
-            <Words text={site.name[locale]} />
+            <Words key={p.title[locale]} text={p.title[locale] || site.name[locale]} />
           </h1>
 
           <p className="fade-up mt-6 max-w-xl text-lg text-canvas/75 sm:text-xl" style={{ ["--d" as string]: "420ms" }}>
@@ -44,16 +54,16 @@ export function HomeHero({ locale }: { locale: Locale }) {
 
           <div className="fade-up mt-9 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "560ms" }}>
             <Button href={href(locale, "/contact")} variant="sage" size="lg">
-              {ui.common.bookNow}
+              {p.primaryBtn[locale] || ui.common.bookNow}
             </Button>
             <Button href={href(locale, "/services")} variant="light" size="lg">
-              {ui.common.ourServices}
+              {p.secondaryBtn[locale] || ui.common.ourServices}
             </Button>
           </div>
 
           <div className="fade-up mt-10 flex flex-wrap items-center gap-4" style={{ ["--d" as string]: "700ms" }}>
             <a
-              href={`tel:${site.phone.tel}`}
+              href={links.tel}
               className="group glass-slab-dark inline-flex h-12 items-center gap-3 rounded-full pe-5 ps-1.5 text-canvas transition-transform duration-300 hover:-translate-y-0.5"
             >
               <span className="relative grid size-9 place-items-center rounded-full bg-brand-600">
@@ -82,9 +92,9 @@ export function HomeHero({ locale }: { locale: Locale }) {
             <div className="absolute inset-[16%] [transform:translateZ(40px)]">
               <div className="glass-slab-dark relative size-full overflow-hidden rounded-[2.75rem] [transform:rotateY(-8deg)_rotateX(4deg)]">
                 <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_35%,rgb(var(--c-glow)/0.5),transparent_70%)]" />
-                {site.portrait ? (
+                {portrait ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={site.portrait} alt={site.name[locale]} width={640} height={640} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
+                  <img src={portrait} alt={site.name[locale]} width={640} height={640} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img

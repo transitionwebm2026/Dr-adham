@@ -6,7 +6,7 @@ import { VideoCard } from "@/components/media/VideoCard";
 import type { VideoLabels } from "@/components/media/Video";
 import { cn } from "@/lib/utils";
 
-type V = { id: string; category: string; categoryLabel: string; duration: string; title: string; source: VideoSource };
+type V = { id: string; category: string; categoryLabel: string; duration: string; title: string; source: VideoSource; landscape?: boolean };
 
 /** Filterable 3×3 grid of vertical videos (new cards rise in via the shared reveal system). */
 export function VideosGrid({ videos, filters, allLabel, labels }: { videos: V[]; filters: { key: string; label: string }[]; allLabel: string; labels: VideoLabels }) {
@@ -42,7 +42,7 @@ export function VideosGrid({ videos, filters, allLabel, labels }: { videos: V[];
             style={{ ["--rd" as string]: `${(i % 3) * 0.08}s` }}
             className={cn("mx-auto w-full max-w-[20rem]", i % 3 === 1 && "lg:translate-y-10")}
           >
-            <VideoCard index={i} title={v.title} category={v.categoryLabel} duration={v.duration} source={v.source} labels={labels} />
+            <VideoCard index={i} title={v.title} category={v.categoryLabel} duration={v.duration} source={v.source} labels={labels} landscape={v.landscape} />
           </div>
         ))}
       </div>

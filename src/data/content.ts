@@ -250,6 +250,7 @@ export const headings = {
     benefits: { ar: "ماذا ستكسب؟", en: "What you gain" },
     faqs: { ar: "أسئلة عن هذا الإجراء", en: "Questions about this procedure" },
     related: { ar: "إجراءات ذات صلة", en: "Related procedures" },
+    procedures: { ar: "الإجراءات داخل هذا التخصص", en: "Procedures within this specialty" },
     note: {
       ar: "المعلومات هنا عامة وتختلف من حالة لأخرى؛ تحدد الاستشارة والفحص الخطة المناسبة لك.",
       en: "This information is general and varies between cases; your consultation and examination determine the right plan for you.",

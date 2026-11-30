@@ -3,10 +3,10 @@ import { Icon, type IconName } from "./Icon";
 import { ArcMotif } from "./Decor";
 
 const tones = {
-  teal: "bg-[radial-gradient(120%_90%_at_80%_10%,#7098c2_0%,#49719c_40%,#253046_100%)]",
-  plum: "bg-[radial-gradient(120%_90%_at_20%_0%,#554356_0%,#231824_55%,#150e16_100%)]",
-  sage: "bg-[radial-gradient(120%_90%_at_70%_0%,#eaeff6_0%,#bad0e8_55%,#86a7cb_100%)]",
-  mix: "bg-[linear-gradient(140deg,#231824_0%,#49719c_100%)]",
+  teal: "bg-[radial-gradient(120%_90%_at_80%_10%,#52989b_0%,#2b666a_40%,#173436_100%)]",
+  plum: "bg-[radial-gradient(120%_90%_at_20%_0%,#564358_0%,#281b2a_55%,#170f19_100%)]",
+  sage: "bg-[radial-gradient(120%_90%_at_70%_0%,#f7f8f1_0%,#c8cdaf_55%,#9ea47c_100%)]",
+  mix: "bg-[linear-gradient(140deg,#281b2a_0%,#2b666a_100%)]",
 };
 
 /**

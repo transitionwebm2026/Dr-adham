@@ -4,7 +4,7 @@ import { Play, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { VideoSource } from "@/data/site";
-import { site } from "@/data/site";
+import { useSite } from "@/hooks/useCmsData";
 import { cn } from "@/lib/utils";
 import { FacebookIcon } from "@/components/ui/SocialIcons";
 
@@ -41,12 +41,14 @@ export function VideoEmbed({ source, title }: { source: VideoSource; title: stri
 }
 
 function VideoSoon({ labels, compact }: { labels: VideoLabels; compact?: boolean }) {
+  const site = useSite();
   return (
     <div className="surface-dark absolute inset-0 grid place-items-center p-6 text-center">
       <div className={cn("max-w-sm", compact && "max-w-[15rem]")}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/logo-mark-light.png" alt="" width={80} height={80} className="mx-auto size-16 opacity-80" />
         <p className={cn("mt-4 text-canvas/80", compact ? "text-sm" : "text-base")}>{labels.soon}</p>
+        {site.socials.facebook && (
         <a
           href={site.socials.facebook}
           target="_blank"
@@ -56,6 +58,7 @@ function VideoSoon({ labels, compact }: { labels: VideoLabels; compact?: boolean
           <FacebookIcon size={18} />
           {labels.follow}
         </a>
+        )}
       </div>
     </div>
   );

@@ -1,24 +1,29 @@
+"use client";
+
 import { href, type Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
-import { getService, headings, reviews } from "@/data/content";
+import { useCmsData } from "@/hooks/useCmsData";
+import type { Review } from "@/cms/types";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Ambient, Stars } from "@/components/ui/Decor";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import { ReviewsDeck } from "./ReviewsDeck";
 
-export const reviewViews = (locale: Locale) =>
+export const reviewViews = (reviews: Review[], locale: Locale) =>
   reviews.map((r) => ({
     name: r.name[locale],
     text: r.text[locale],
     rating: r.rating,
-    service: getService(r.service)?.title[locale] ?? "",
+    service: r.procedure[locale],
   }));
 
 export function ReviewsPreview({ locale }: { locale: Locale }) {
   const ui = getUI(locale);
+  const { headings, reviews } = useCmsData();
   const h = headings.reviews;
-  const avg = reviews.reduce((a, r) => a + r.rating, 0) / reviews.length;
+  const avg = reviews.length ? reviews.reduce((a, r) => a + r.rating, 0) / reviews.length : 5;
+  const featured = reviews.filter((r) => r.home);
 
   return (
     <section className="section relative isolate overflow-hidden">
@@ -44,7 +49,7 @@ export function ReviewsPreview({ locale }: { locale: Locale }) {
           </Reveal>
         </div>
         <Reveal variant="tilt" className="lg:col-span-7 lg:ps-6">
-          <ReviewsDeck reviews={reviewViews(locale).slice(0, 6)} rtl={locale === "ar"} labels={{ prev: ui.common.prev, next: ui.common.next }} />
+          <ReviewsDeck reviews={reviewViews(featured.length ? featured : reviews.slice(0, 6), locale)} rtl={locale === "ar"} labels={{ prev: ui.common.prev, next: ui.common.next }} />
         </Reveal>
       </div>
     </section>

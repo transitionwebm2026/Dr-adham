@@ -14,6 +14,7 @@ export function VideoCard({
   source,
   labels,
   index = 0,
+  landscape = false,
   className,
 }: {
   title: string;
@@ -22,14 +23,16 @@ export function VideoCard({
   source: VideoSource;
   labels: VideoLabels;
   index?: number;
+  /** 16:9 instead of 9:16 */
+  landscape?: boolean;
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const tones = [
-    "bg-[radial-gradient(120%_80%_at_80%_0%,#6792bf,#253046_60%,#150e16)]",
-    "bg-[radial-gradient(120%_80%_at_20%_0%,#554356,#231824_60%,#150e16)]",
-    "bg-[radial-gradient(120%_80%_at_50%_0%,#7098c2,#3b587d_55%,#231824)]",
+    "bg-[radial-gradient(120%_80%_at_80%_0%,#3a8084,#173436_60%,#170f19)]",
+    "bg-[radial-gradient(120%_80%_at_20%_0%,#564358,#281b2a_60%,#170f19)]",
+    "bg-[radial-gradient(120%_80%_at_50%_0%,#52989b,#235356_55%,#281b2a)]",
   ];
 
   return (
@@ -43,7 +46,7 @@ export function VideoCard({
         )}
       >
         <span aria-hidden className="sheen" />
-        <div className={cn("relative aspect-[9/16] overflow-hidden rounded-[1.65rem]", tones[index % tones.length])}>
+        <div className={cn("relative overflow-hidden rounded-[1.65rem]", landscape ? "aspect-video" : "aspect-[9/16]", tones[index % tones.length])}>
           {source.poster ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={source.poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />

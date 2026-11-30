@@ -20,9 +20,9 @@ export default function RootPage() {
         <meta httpEquiv="refresh" content={`0; url=${target}`} />
         <script dangerouslySetInnerHTML={{ __html: `location.replace(${JSON.stringify(target)}+location.search+location.hash)` }} />
       </head>
-      <body style={{ fontFamily: "system-ui, sans-serif", display: "grid", placeItems: "center", minHeight: "100vh", margin: 0, background: "#231824", color: "#f5f7fa" }}>
+      <body style={{ fontFamily: "system-ui, sans-serif", display: "grid", placeItems: "center", minHeight: "100vh", margin: 0, background: "#281b2a", color: "#f7f9f8" }}>
         <p>
-          <a href="/ar/" style={{ color: "#bad0e8" }}>العربية</a> · <a href="/en/" style={{ color: "#bad0e8" }}>English</a>
+          <a href="/ar/" style={{ color: "#c8cdaf" }}>العربية</a> · <a href="/en/" style={{ color: "#c8cdaf" }}>English</a>
         </p>
       </body>
     </html>

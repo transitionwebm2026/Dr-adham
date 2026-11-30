@@ -1,7 +1,9 @@
+"use client";
+
 import { Check } from "lucide-react";
 import { href, type Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
-import { intro, site } from "@/data/content";
+import { useCmsData } from "@/hooks/useCmsData";
 import { Ambient, ArcMotif } from "@/components/ui/Decor";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -20,6 +22,7 @@ const tagPos = ["lg:-start-10 lg:top-14", "lg:-end-6 lg:top-[38%]", "lg:end-20 l
  */
 export function IntroVideo({ locale }: { locale: Locale }) {
   const ui = getUI(locale);
+  const { intro } = useCmsData();
   return (
     <section className="section relative isolate overflow-hidden">
       <Ambient className="-z-10" />
@@ -37,7 +40,7 @@ export function IntroVideo({ locale }: { locale: Locale }) {
             <div className="lg:[transform:perspective(1800px)_rotateY(-9deg)_rotateX(2deg)] rtl:lg:[transform:perspective(1800px)_rotateY(9deg)_rotateX(2deg)]">
               <TiltCard max={4} className="rounded-[2.25rem]">
                 <div className="glass-slab relative rounded-[2.25rem] p-2.5">
-                  <InlineVideo source={site.introVideo} title={intro.eyebrow[locale]} labels={videoLabels(locale)} className="aspect-video rounded-[1.75rem]">
+                  <InlineVideo source={intro.video} title={intro.eyebrow[locale]} labels={videoLabels(locale)} className="aspect-video rounded-[1.75rem]">
                     {/* scanner brackets + a light sweeping over the poster; gone once the film plays */}
                     <span aria-hidden className="pointer-events-none absolute inset-3.5">
                       <i className="absolute start-0 top-0 size-8 rounded-ss-2xl border-s-2 border-t-2 border-sage-300/80" />

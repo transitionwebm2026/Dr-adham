@@ -1,7 +1,9 @@
+"use client";
+
 import { MessageCircleQuestion } from "lucide-react";
 import type { Locale, L10n } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
-import { headings, whatsappLink } from "@/data/content";
+import { useCmsData, useLinks } from "@/hooks/useCmsData";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FaqExplorer } from "@/components/ui/FaqExplorer";
 import { Ambient } from "@/components/ui/Decor";
@@ -12,6 +14,8 @@ import { JsonLd, faqLd } from "@/lib/seo";
 
 export function FAQSection({ locale, items, title }: { locale: Locale; items: { q: L10n; a: L10n }[]; title?: string }) {
   const ui = getUI(locale);
+  const { headings } = useCmsData();
+  const links = useLinks(locale);
   const h = headings.faq;
   const list = items.map((i) => ({ q: i.q[locale], a: i.a[locale] }));
 
@@ -28,7 +32,7 @@ export function FAQSection({ locale, items, title }: { locale: Locale; items: { 
               <MessageCircleQuestion aria-hidden className="absolute -end-4 -top-4 size-28 text-white/5" />
               <p className="relative text-lg font-bold text-canvas">{h.text[locale]}</p>
               <div className="relative mt-5">
-                <Button href={whatsappLink()} external variant="sage" icon={<WhatsappIcon size={18} />}>
+                <Button href={links.whatsapp()} external variant="sage" icon={<WhatsappIcon size={18} />}>
                   {ui.common.chatWhatsapp}
                 </Button>
               </div>

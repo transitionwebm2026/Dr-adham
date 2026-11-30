@@ -1,6 +1,8 @@
+"use client";
+
 import { href, type Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
-import { articles, headings } from "@/data/content";
+import { useCmsData } from "@/hooks/useCmsData";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Ambient } from "@/components/ui/Decor";
 import { Button } from "@/components/ui/Button";
@@ -9,8 +11,11 @@ import { ArticleCard } from "@/components/sections/ArticleCard";
 
 export function ArticlesPreview({ locale }: { locale: Locale }) {
   const ui = getUI(locale);
+  const { headings, articles } = useCmsData();
   const h = headings.articles;
-  const [lead, ...rest] = articles.slice(0, 3);
+  const featured = articles.filter((a) => a.home);
+  const [lead, ...rest] = (featured.length ? featured : articles).slice(0, 3);
+  if (!lead) return null;
 
   return (
     <section className="section surface-dark relative isolate overflow-hidden">
