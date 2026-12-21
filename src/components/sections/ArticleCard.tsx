@@ -74,7 +74,12 @@ export function ArticleCard({
             {article.title[locale]}
           </Link>
         </h3>
-        {(feature || row) && <p className={cn("mt-3 line-clamp-3", dark ? "text-canvas/70" : "text-plum-600")}>{article.excerpt[locale]}</p>}
+        {feature && (
+          <p className={cn("mt-3 line-clamp-3 text-lg font-medium leading-relaxed", dark ? "text-canvas/70" : "text-plum-600/90")}>
+            {article.excerpt[locale]}
+          </p>
+        )}
+        {row && <p className={cn("mt-3 line-clamp-3", dark ? "text-canvas/70" : "text-plum-600")}>{article.excerpt[locale]}</p>}
         <span className={cn("mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold", dark ? "text-sage-300" : "text-brand-700")}>
           {ui.common.readMore}
           <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />

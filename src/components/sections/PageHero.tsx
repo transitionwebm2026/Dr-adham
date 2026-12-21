@@ -44,7 +44,7 @@ export function PageHero({
   const Chevron = locale === "ar" ? ChevronLeft : ChevronRight;
 
   return (
-    <section className="surface-dark relative isolate flex min-h-[78svh] items-end overflow-hidden pb-16 pt-36 sm:pb-20 lg:min-h-[72svh] lg:items-center">
+    <section className="surface-dark relative isolate flex min-h-[100svh] items-end overflow-hidden pb-12 pt-32 sm:pb-16 lg:items-center">
       <JsonLd data={breadcrumbLd(crumbs, locale)} />
       {image && (
         <>
@@ -81,15 +81,15 @@ export function PageHero({
           </nav>
 
           {eyebrow && (
-            <p className="fade-up mt-8 inline-flex rounded-full border border-white/15 bg-white/8 px-4 py-1.5 text-sm font-bold text-sage-300" style={{ ["--d" as string]: "60ms" }}>
+            <p className="fade-up mt-6 inline-flex rounded-full border border-white/15 bg-white/8 px-4 py-1.5 text-sm font-bold text-sage-300" style={{ ["--d" as string]: "60ms" }}>
               {eyebrow}
             </p>
           )}
-          <h1 className="display mt-5 max-w-4xl text-[clamp(2.3rem,5.6vw,4.6rem)] text-canvas [perspective:800px]">
+          <h1 className="display mt-4 max-w-4xl text-[clamp(1.75rem,3.8vw,3.2rem)] text-canvas [perspective:800px]">
             <Words text={title} />
           </h1>
           {subtitle && (
-            <p className="fade-up mt-6 max-w-2xl text-lg text-canvas/70 sm:text-xl" style={{ ["--d" as string]: "380ms" }}>
+            <p className="fade-up mt-4 line-clamp-2 max-w-2xl text-base text-canvas/70 sm:text-lg" style={{ ["--d" as string]: "380ms" }}>
               {subtitle}
             </p>
           )}

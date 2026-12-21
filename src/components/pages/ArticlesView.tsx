@@ -30,7 +30,7 @@ export function ArticlesView({ locale }: { locale: Locale }) {
       <section className="section relative isolate">
         <Ambient className="-z-10" />
         <div className="container-x">
-          <ArticlesEditorial locale={locale} articles={articles} allLabel={ui.common.all} featuredLabel={headings.article.featured[locale]} />
+          <ArticlesEditorial locale={locale} articles={articles} featuredLabel={headings.article.featured[locale]} />
         </div>
       </section>
       <CTASection locale={locale} page="articles" />

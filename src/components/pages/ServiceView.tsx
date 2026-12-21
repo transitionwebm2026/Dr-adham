@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, CircleCheck, Clock, Info, Sparkles, Syringe, Timer } from "lucide-react";
-import { href, type Locale } from "@/i18n/config";
+import { ArrowUpRight, CircleCheck, Sparkles } from "lucide-react";
+import type { Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
 import { useCmsData, useLinks } from "@/hooks/useCmsData";
 import { JsonLd, procedureLd } from "@/lib/seo";
@@ -13,9 +13,7 @@ import { NotFoundBlock } from "@/components/pages/NotFoundBlock";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Visual } from "@/components/ui/Visual";
 import { Icon } from "@/components/ui/Icon";
-import { Button } from "@/components/ui/Button";
 import { Ambient } from "@/components/ui/Decor";
-import { WhatsappIcon } from "@/components/ui/SocialIcons";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { ScrollTilt } from "@/components/motion/ScrollTilt";
@@ -29,11 +27,6 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
   if (!s) return <NotFoundBlock locale={locale} backPath="/services" label={ui.nav.services} />;
   const h = headings.serviceDetail;
   const related = services.filter((x) => x.slug !== s.slug).slice(0, 3);
-  const facts = [
-    { icon: Clock, label: h.duration[locale], value: s.facts.duration[locale] },
-    { icon: Syringe, label: h.anesthesia[locale], value: s.facts.anesthesia[locale] },
-    { icon: Timer, label: h.recoveryTime[locale], value: s.facts.recovery[locale] },
-  ];
 
   return (
     <>
@@ -52,61 +45,21 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
         ]}
       />
 
-      {/* Overview + quick facts */}
+      {/* Overview */}
       <section className="section relative isolate">
         <Ambient className="-z-10" />
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <SectionHeading eyebrow={h.overview[locale]} title={s.title[locale]} />
-            <Reveal delay={0.1}>
-              <p className="mt-6 text-lg leading-loose text-plum-700">{s.overview[locale]}</p>
-            </Reveal>
-            <ScrollTilt rotate={16} className="mt-10">
-              <div className="glass-slab overflow-hidden rounded-[2rem] p-2.5">
-                <div className="aspect-[16/9] overflow-hidden rounded-[1.6rem]">
-                  <Visual src={s.image} alt={s.title[locale]} icon={s.icon} tone="mix" />
-                </div>
+        <div className="container-x mx-auto max-w-4xl">
+          <SectionHeading eyebrow={h.overview[locale]} title={s.title[locale]} />
+          <Reveal delay={0.1}>
+            <p className="mt-6 text-lg leading-loose text-plum-700">{s.overview[locale]}</p>
+          </Reveal>
+          <ScrollTilt rotate={16} className="mt-10">
+            <div className="glass-slab overflow-hidden rounded-[2rem] p-2.5">
+              <div className="aspect-[16/9] overflow-hidden rounded-[1.6rem]">
+                <Visual src={s.image} alt={s.title[locale]} icon={s.icon} tone="mix" />
               </div>
-            </ScrollTilt>
-          </div>
-          <aside className="lg:col-span-5">
-            <Reveal variant="tilt" className="lg:sticky lg:top-28">
-              <div className="surface-dark edge relative overflow-hidden rounded-[2.25rem] p-7 sm:p-9">
-                <div aria-hidden className="absolute inset-0 grid-lines opacity-50" />
-                <p className="relative text-sm font-extrabold uppercase tracking-[0.2em] text-sage-300">{h.facts[locale]}</p>
-                <ul className="relative mt-6 grid gap-3">
-                  {facts.map(({ icon: I, label, value }) => (
-                    <li key={label} className="glass-slab-dark flex items-center gap-4 rounded-2xl p-4">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-sage-300 text-plum-900">
-                        <I className="size-5" />
-                      </span>
-                      <span>
-                        <span className="block text-sm text-canvas/60">{label}</span>
-                        <span className="block font-extrabold text-canvas">{value}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="relative mt-7 flex flex-wrap gap-3">
-                  <Button href={href(locale, "/contact")} variant="sage">
-                    {ui.common.bookNow}
-                  </Button>
-                  <Button
-                    href={links.whatsapp(`${s.title[locale]} — ${ui.form.msgTitle}`)}
-                    external
-                    variant="light"
-                    icon={<WhatsappIcon size={18} />}
-                  >
-                    {ui.common.whatsapp}
-                  </Button>
-                </div>
-                <p className="relative mt-6 flex gap-2 text-sm text-canvas/55">
-                  <Info className="mt-0.5 size-4 shrink-0" />
-                  {h.note[locale]}
-                </p>
-              </div>
-            </Reveal>
-          </aside>
+            </div>
+          </ScrollTilt>
         </div>
       </section>
 

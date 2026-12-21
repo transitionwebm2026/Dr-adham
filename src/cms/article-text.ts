@@ -26,8 +26,18 @@ export function parseArticleText(text: string): Block[] {
       .filter(Boolean);
     if (!lines.length) continue;
     let i = 0;
-    while (i < lines.length && /^#{1,3}\s+/.test(lines[i])) {
-      cur = { heading: lines[i].replace(/^#{1,3}\s+/, ""), paragraphs: [], list: [] };
+    while (i < lines.length && /^#{1,3}\s*\S/.test(lines[i])) {
+      let heading = lines[i].replace(/^#{1,3}\s*/, "");
+      const paragraphs: string[] = [];
+      // a heading line sometimes runs on into its explanation after a colon
+      // (e.g. "## Label: the rest of the sentence") instead of a blank line break —
+      // split it so the label reads as a heading and the rest as a normal paragraph.
+      const lead = heading.match(/^(.+?)[:：]\s*(.{15,})$/);
+      if (lead) {
+        heading = lead[1].trim();
+        paragraphs.push(lead[2].trim());
+      }
+      cur = { heading, paragraphs, list: [] };
       blocks.push(cur);
       i++;
     }
