@@ -42,7 +42,7 @@ export function ContactView({ locale }: { locale: Locale }) {
       <section className="section relative isolate">
         <Ambient className="-z-10" />
         <div className="container-x grid gap-8 lg:grid-cols-12">
-          <Reveal variant="tilt" className="lg:col-span-7">
+          <Reveal variant="tilt" className="lg:col-span-8">
             <BookingForm
               t={ui.form}
               whatsapp={site.whatsapp}
@@ -51,7 +51,7 @@ export function ContactView({ locale }: { locale: Locale }) {
             />
           </Reveal>
 
-          <RevealGroup className="grid content-start gap-5 lg:col-span-5" stagger={0.1}>
+          <RevealGroup className="grid content-start gap-5 lg:col-span-4" stagger={0.1}>
             <RevealItem>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 <div className="surface-dark edge relative overflow-hidden rounded-[2.25rem] p-6">
