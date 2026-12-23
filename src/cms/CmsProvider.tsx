@@ -22,6 +22,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!cmsEnabled) return;
     let dead = false;
+    let lastLoad = 0;
 
     try {
       const cached = localStorage.getItem(CACHE_KEY);
@@ -31,6 +32,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     }
 
     const load = async () => {
+      lastLoad = Date.now();
       try {
         const sb = await getSupabase("public");
         if (!sb || dead) return;
@@ -65,10 +67,21 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
     const idle = typeof w.requestIdleCallback === "function";
     const id = idle ? w.requestIdleCallback!(load, { timeout: 800 }) : window.setTimeout(load, 1200);
+
+    // re-check for content saved in the admin panel while this tab was in the background
+    // (otherwise a page left open never sees an edit until it's reloaded)
+    const onFocus = () => {
+      if (document.visibilityState === "visible" && Date.now() - lastLoad > 15_000) load();
+    };
+    document.addEventListener("visibilitychange", onFocus);
+    window.addEventListener("focus", onFocus);
+
     return () => {
       dead = true;
       if (idle) w.cancelIdleCallback?.(id);
       else clearTimeout(id);
+      document.removeEventListener("visibilitychange", onFocus);
+      window.removeEventListener("focus", onFocus);
     };
   }, []);
 

@@ -34,13 +34,13 @@ export function Footer({ locale }: { locale: Locale }) {
 
       <div className="container-x pb-10 pt-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <Logo locale={locale} />
             <p className="mt-6 max-w-sm text-canvas/65">{site.footerText[locale] || ui.footer.about}</p>
             <SocialLinks className="mt-6" />
           </div>
 
-          <nav aria-label={ui.footer.quick} className="lg:col-span-2">
+          <nav aria-label={ui.footer.quick} className="lg:col-span-3">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-sage-300">{ui.footer.quick}</h2>
             <ul className="mt-5 grid gap-2.5">
               {quick.map(([p, label]) => (
@@ -53,7 +53,7 @@ export function Footer({ locale }: { locale: Locale }) {
             </ul>
           </nav>
 
-          <nav aria-label={ui.footer.services} className="lg:col-span-3">
+          <nav aria-label={ui.footer.services} className="lg:col-span-4">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-sage-300">{ui.footer.services}</h2>
             <ul className="mt-5 grid gap-2.5">
               {services.slice(0, 7).map((s) => (
@@ -65,19 +65,13 @@ export function Footer({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </nav>
+        </div>
 
-          <div className="lg:col-span-3">
+        {/* clinics: a full-width strip of its own so a long address list never leaves the nav columns beside it looking half-empty */}
+        <div className="mt-14 border-t border-white/10 pt-10">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-sage-300">{ui.footer.clinics}</h2>
-            <ul className="mt-5 grid gap-5">
-              {site.clinics.map((c) => (
-                <li key={c.id} className="text-canvas/70">
-                  <p className="font-bold text-canvas">{c.name[locale]}</p>
-                  <p className="mt-1 flex items-start gap-2 text-sm"><MapPin className="mt-1 size-4 shrink-0 text-sage-300" />{c.address[locale]}</p>
-                  <p className="mt-1 flex items-start gap-2 text-sm"><Clock className="mt-1 size-4 shrink-0 text-sage-300" />{c.hours[locale]}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2">
               {[site.phone, site.phone2].filter((p) => p.display).map((p) => (
                 <a key={p.tel} href={telHref(p.tel)} className="btn btn-light inline-flex h-11 items-center gap-2 rounded-full px-4 font-bold" dir="ltr">
                   <Phone className="size-4 text-sage-300" />
@@ -89,9 +83,18 @@ export function Footer({ locale }: { locale: Locale }) {
               </a>
             </div>
           </div>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {site.clinics.map((c) => (
+              <li key={c.id} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-canvas/70">
+                <p className="font-bold text-canvas">{c.name[locale]}</p>
+                <p className="mt-2 flex items-start gap-2 text-sm"><MapPin className="mt-0.5 size-4 shrink-0 text-sage-300" />{c.address[locale]}</p>
+                <p className="mt-1.5 flex items-start gap-2 text-sm"><Clock className="mt-0.5 size-4 shrink-0 text-sage-300" />{c.hours[locale]}</p>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-canvas/50 md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-canvas/50 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {site.name[locale]} — {site.copyright[locale] || ui.footer.rights}
           </p>

@@ -54,7 +54,7 @@ export function ContactView({ locale }: { locale: Locale }) {
           <RevealGroup className="grid content-start gap-5 lg:col-span-5" stagger={0.1}>
             <RevealItem>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                <div className="surface-dark edge relative overflow-hidden rounded-[1.75rem] p-6">
+                <div className="surface-dark edge relative overflow-hidden rounded-[2.25rem] p-6">
                   <span className="grid size-12 place-items-center rounded-2xl bg-sage-300 text-plum-900">
                     <Phone className="size-5" />
                   </span>
@@ -65,7 +65,7 @@ export function ContactView({ locale }: { locale: Locale }) {
                     </a>
                   ))}
                 </div>
-                <a href={links.whatsapp()} target="_blank" rel="noopener noreferrer" className="group glass-slab relative overflow-hidden rounded-[1.75rem] p-6 transition-transform duration-500 hover:-translate-y-1">
+                <a href={links.whatsapp()} target="_blank" rel="noopener noreferrer" className="group glass-slab relative overflow-hidden rounded-[2.25rem] p-6 transition-transform duration-500 hover:-translate-y-1">
                   <span className="grid size-12 place-items-center rounded-2xl bg-[#25D366] text-white transition-transform duration-500 group-hover:-rotate-12">
                     <WhatsappIcon size={22} />
                   </span>
@@ -77,7 +77,7 @@ export function ContactView({ locale }: { locale: Locale }) {
 
             {site.clinics.map((c) => (
               <RevealItem key={c.id}>
-                <div className="glass-slab rounded-[1.75rem] p-6">
+                <div className="glass-slab rounded-[2.25rem] p-6">
                   <h3 className="text-xl font-extrabold">{c.name[locale]}</h3>
                   <ul className="mt-4 grid gap-3 text-plum-700">
                     <li className="flex items-start gap-3">
@@ -105,7 +105,7 @@ export function ContactView({ locale }: { locale: Locale }) {
             ))}
 
             <RevealItem>
-              <div className="glass-slab flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] p-6">
+              <div className="glass-slab flex flex-wrap items-center justify-between gap-4 rounded-[2.25rem] p-6">
                 <p className="font-extrabold text-plum-900">{ui.contact.social}</p>
                 <SocialLinks light={false} />
               </div>
