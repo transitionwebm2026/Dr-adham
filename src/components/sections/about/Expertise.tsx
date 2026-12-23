@@ -12,9 +12,9 @@ import { ExpertiseRing } from "./ExpertiseRing";
 /** Areas of expertise: a 3D ring of glass cards (see ExpertiseRing). Each card leads with a picture and links to its procedure. */
 export function Expertise({ locale }: { locale: Locale }) {
   const ui = getUI(locale);
-  const { expertise, headings } = useCmsData();
+  const { services, headings } = useCmsData();
   const h = headings.expertise;
-  const items = expertise.map((e) => ({ slug: e.slug, title: e.title[locale], text: e.text[locale], image: e.image }));
+  const items = services.map((s) => ({ slug: s.slug, title: s.title[locale], text: s.short[locale], image: s.image }));
 
   return (
     <section className="section relative isolate overflow-hidden">

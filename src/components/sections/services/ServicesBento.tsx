@@ -12,41 +12,105 @@ import { Visual } from "@/components/ui/Visual";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { cn, pad2 } from "@/lib/utils";
 
+/** Branded art tones cycled across cards so every service reads differently. */
+const TONES = ["teal", "plum", "sage", "mix"] as const;
+/** Hero tiles sit on a dark panel, so they only use the brighter tones (the dark ones would vanish into it). */
+const HERO_TONES = ["teal", "sage"] as const;
+
+type Cell = { cls: string; hero?: boolean; heroTone?: (typeof HERO_TONES)[number] };
+
 /**
- * Asymmetric bento of every procedure. Small cards fill with teal "liquid" on hover;
- * feature cards carry the visual. Every card opens /services/[slug].
+ * Irregular 6-column mosaic, laid out one logical "row" (or hero block) at a time so every
+ * row's spans always add up to 6 — the grid never has to leave a gap to the next item, and the
+ * last row is never a half-empty leftover: whatever's left just gets sized to fill it.
+ */
+function buildLayout(count: number): Cell[] {
+  const cells: Cell[] = [];
+  const cycle = ["hero", "row3", "row2", "row3"] as const;
+  let heroCount = 0;
+  let i = 0;
+  let b = 0;
+  while (i < count) {
+    const left = count - i;
+    const block = cycle[b % cycle.length];
+    b++;
+
+    if (block === "hero") {
+      const heroTone = HERO_TONES[heroCount++ % HERO_TONES.length];
+      if (left === 1) {
+        cells.push({ cls: "lg:col-span-6", hero: true, heroTone });
+        i += 1;
+      } else if (left === 2) {
+        cells.push({ cls: "lg:col-span-4 lg:row-span-2", hero: true, heroTone });
+        cells.push({ cls: "lg:col-span-2 lg:row-span-2" });
+        i += 2;
+      } else {
+        cells.push({ cls: "lg:col-span-4 lg:row-span-2", hero: true, heroTone });
+        cells.push({ cls: "lg:col-span-2" });
+        cells.push({ cls: "lg:col-span-2" });
+        i += 3;
+      }
+    } else if (block === "row3") {
+      if (left === 1) {
+        cells.push({ cls: "lg:col-span-6" });
+        i += 1;
+      } else if (left === 2) {
+        cells.push({ cls: "lg:col-span-3" });
+        cells.push({ cls: "lg:col-span-3" });
+        i += 2;
+      } else {
+        cells.push({ cls: "lg:col-span-2" });
+        cells.push({ cls: "lg:col-span-2" });
+        cells.push({ cls: "lg:col-span-2" });
+        i += 3;
+      }
+    } else {
+      if (left === 1) {
+        cells.push({ cls: "lg:col-span-6" });
+        i += 1;
+      } else {
+        cells.push({ cls: "lg:col-span-3" });
+        cells.push({ cls: "lg:col-span-3" });
+        i += 2;
+      }
+    }
+  }
+  return cells.map((c) => ({ ...c, hero: c.hero ?? false }));
+}
+
+/**
+ * Mosaic of every procedure, sized asymmetrically instead of a plain grid.
+ * Hero cards always carry their visual; every other card reveals it on hover.
+ * Every card opens /services/[slug].
  */
 export function ServicesBento({ locale }: { locale: Locale }) {
   const ui = getUI(locale);
   const { headings, services } = useCmsData();
   const links = useLinks(locale);
   const h = headings.specialties;
-  const layout: Record<number, string> = {
-    0: "md:col-span-2 lg:row-span-2",
-    5: "md:col-span-2",
-    8: "md:col-span-2 lg:col-span-4",
-  };
+  const layout = buildLayout(services.length);
 
   return (
     <section className="section relative">
       <div className="container-x">
         <SectionHeading eyebrow={h.eyebrow[locale]} title={h.title[locale]} />
-        <RevealGroup className="mt-14 grid grid-flow-dense gap-5 md:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
+        <RevealGroup className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6" stagger={0.07}>
           {services.map((s, i) => {
-            const feature = i === 0 || i === 8;
+            const cell = layout[i];
+            const tone = TONES[i % TONES.length];
             const link = links.service(s.slug);
 
-            if (feature) {
+            if (cell.hero) {
               return (
-                <RevealItem key={s.slug} className={layout[i]}>
+                <RevealItem key={s.slug} className={cn(cell.cls, "md:col-span-2 md:row-span-2")}>
                   <TiltCard dark max={4} className="surface-dark edge h-full overflow-hidden rounded-[2.25rem]">
-                    <Link href={link} className={cn("relative flex h-full flex-col", i === 8 ? "lg:flex-row" : "")}>
-                      <div className={cn("relative overflow-hidden", i === 0 ? "aspect-[16/10] lg:aspect-auto lg:flex-1" : "aspect-[16/9] lg:aspect-auto lg:w-1/2")}>
+                    <Link href={link} className="relative flex h-full flex-col lg:flex-row">
+                      <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:w-1/2">
                         <div className="size-full transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105">
-                          <Visual src={s.image} alt={s.title[locale]} icon={s.icon} tone={i === 0 ? "teal" : "mix"} />
+                          <Visual src={s.image} alt={s.title[locale]} icon={s.icon} tone={cell.heroTone ?? "teal"} />
                         </div>
                       </div>
-                      <div className={cn("relative flex flex-col p-7 sm:p-9", i === 8 && "lg:w-1/2 lg:justify-center")}>
+                      <div className="relative flex flex-col justify-center p-7 sm:p-9 lg:w-1/2">
                         <span className="text-sm font-black text-sage-300">{pad2(i + 1)}</span>
                         <h3 className="mt-2 text-2xl font-extrabold text-canvas sm:text-3xl">{s.title[locale]}</h3>
                         <p className="mt-3 text-canvas/70">{s.short[locale]}</p>
@@ -64,19 +128,25 @@ export function ServicesBento({ locale }: { locale: Locale }) {
             }
 
             return (
-              <RevealItem key={s.slug} className={layout[i]}>
+              <RevealItem key={s.slug} className={cell.cls}>
                 <TiltCard max={6} className="glass-slab h-full overflow-hidden rounded-[2.25rem]">
-                  <Link href={link} className="relative flex h-full min-h-[17rem] flex-col p-7">
-                    {/* liquid fill */}
-                    <span
+                  <Link href={link} className="relative flex h-full min-h-[16rem] flex-col p-7">
+                    {/* the service's design — hidden until hover */}
+                    <div
                       aria-hidden
-                      className="absolute inset-x-0 bottom-0 h-[115%] origin-bottom translate-y-full rounded-t-[50%] bg-gradient-to-t from-plum-900 via-brand-700 to-brand-600 transition-[translate,border-radius] duration-700 ease-[var(--ease-out-expo)] group-hover:translate-y-0 group-hover:rounded-t-[2.25rem]"
+                      className="absolute inset-0 scale-110 opacity-0 transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-100 group-hover:opacity-100"
+                    >
+                      <Visual src={s.image} alt={s.title[locale]} icon={s.icon} tone={tone} />
+                    </div>
+                    <div
+                      aria-hidden
+                      className="absolute inset-0 bg-gradient-to-t from-plum-950/85 via-plum-950/15 to-transparent opacity-0 transition-opacity duration-500 ease-[var(--ease-out-expo)] group-hover:opacity-100"
                     />
                     <div className="relative flex items-start justify-between">
-                      <span className="grid size-14 place-items-center rounded-2xl bg-brand-50 text-brand-700 transition-all duration-700 ease-[var(--ease-spring)] group-hover:-rotate-12 group-hover:bg-sage-300 group-hover:text-plum-900">
+                      <span className="grid size-14 place-items-center rounded-2xl bg-brand-50 text-brand-700 transition-all duration-500 ease-[var(--ease-spring)] group-hover:scale-0 group-hover:opacity-0">
                         <Icon name={s.icon} size={26} />
                       </span>
-                      <span className="text-sm font-black text-sage-500 transition-colors duration-500 group-hover:text-sage-300">{pad2(i + 1)}</span>
+                      <span className="text-sm font-black text-sage-500 transition-colors duration-500 group-hover:text-canvas/80">{pad2(i + 1)}</span>
                     </div>
                     <h3 className="relative mt-8 text-xl font-extrabold transition-colors duration-500 group-hover:text-canvas">{s.title[locale]}</h3>
                     <p className="relative mt-2 text-sm text-plum-600 transition-colors duration-500 group-hover:text-canvas/75">{s.short[locale]}</p>

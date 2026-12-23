@@ -11,6 +11,17 @@ import { cn } from "@/lib/utils";
 type Item = { slug: string; title: string; text: string; image?: string };
 const tones = ["teal", "plum", "mix"] as const;
 
+/** Card width per breakpoint (rem) — keep in sync with the --w classes below. */
+const RING_WIDTH = { base: 17, sm: 20, lg: 22 };
+/**
+ * Radius for a ring of `n` cards of width `w`, picked so the immediate left/right neighbours
+ * peek out from behind the front card by a fixed fraction of its width — a coverflow look that
+ * stays the same regardless of how many cards are in the ring, instead of spacing them apart
+ * strictly by the full ring's geometry (which flattens into a plain row once n gets large).
+ */
+const PEEK = 1.1;
+const ringRadius = (w: number, n: number) => PEEK * w / Math.sin((2 * Math.PI) / Math.max(n, 2));
+
 /**
  * Areas of expertise on a 3D carousel: the cards stand around a ring like the panes of a lantern.
  * The one in front faces you and links to its procedure; click a neighbour (or swipe / use the arrows or
@@ -55,7 +66,12 @@ export function ExpertiseRing({ locale, items, learnMore, labels }: { locale: Lo
         onPointerDown={onDown}
         onPointerUp={onUp}
         onPointerCancel={() => (startX.current = null)}
-        className="touch-pan-y select-none py-6 outline-offset-8 [--R:16.2rem] [--w:17rem] [perspective:2400px] sm:[--R:18.8rem] sm:[--w:20rem] lg:[--R:20.5rem] lg:[--w:22rem]"
+        style={{
+          ["--R-base" as string]: `${ringRadius(RING_WIDTH.base, n).toFixed(2)}rem`,
+          ["--R-sm" as string]: `${ringRadius(RING_WIDTH.sm, n).toFixed(2)}rem`,
+          ["--R-lg" as string]: `${ringRadius(RING_WIDTH.lg, n).toFixed(2)}rem`,
+        }}
+        className="touch-pan-y select-none py-6 outline-offset-8 [--R:var(--R-base)] [--w:17rem] [perspective:2400px] sm:[--R:var(--R-sm)] sm:[--w:20rem] lg:[--R:var(--R-lg)] lg:[--w:22rem]"
       >
         <div className="relative mx-auto h-[27rem] w-[var(--w)] lg:h-[28rem]">
           <div
@@ -82,11 +98,11 @@ export function ExpertiseRing({ locale, items, learnMore, labels }: { locale: Lo
                     }
                   }}
                   className={cn(
-                    "slab-solid group absolute inset-0 flex flex-col rounded-[2rem] p-2.5 [backface-visibility:hidden] transition-[opacity,box-shadow] duration-700",
+                    "slab-solid group absolute inset-0 flex flex-col rounded-[2rem] p-2.5 [backface-visibility:hidden] transition-[opacity,box-shadow,transform] duration-700",
                     !front && "cursor-pointer",
                   )}
                   style={{
-                    transform: `rotateY(${i * gap * side}deg) translateZ(var(--R))`,
+                    transform: `rotateY(${i * gap * side}deg) translateZ(var(--R)) translateY(${front ? "-1.5rem" : "0.75rem"})`,
                     opacity: near ? (front ? 1 : 0.8) : 0,
                     pointerEvents: near ? "auto" : "none",
                   }}
@@ -119,11 +135,11 @@ export function ExpertiseRing({ locale, items, learnMore, labels }: { locale: Lo
 
       <div className="mt-6 flex flex-col items-center gap-5">
         <div className="flex items-center gap-3">
-          <button type="button" onClick={() => go(rtl ? 1 : -1)} aria-label={labels.prev} className="btn btn-glass grid size-12 place-items-center rounded-full">
-            <ArrowLeft className="relative z-10 size-5" />
+          <button type="button" onClick={() => go(-1)} aria-label={labels.prev} className="btn btn-glass grid size-12 place-items-center rounded-full">
+            <ArrowLeft className="relative z-10 size-5 rtl:rotate-180" />
           </button>
-          <button type="button" onClick={() => go(rtl ? -1 : 1)} aria-label={labels.next} className="btn btn-primary grid size-12 place-items-center rounded-full">
-            <ArrowRight className="relative z-10 size-5" />
+          <button type="button" onClick={() => go(1)} aria-label={labels.next} className="btn btn-primary grid size-12 place-items-center rounded-full">
+            <ArrowRight className="relative z-10 size-5 rtl:rotate-180" />
           </button>
         </div>
         <div className="flex gap-1.5" aria-hidden>

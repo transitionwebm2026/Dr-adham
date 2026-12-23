@@ -7,7 +7,7 @@ import { InlineVideo, type VideoLabels } from "@/components/media/Video";
  */
 export function FullVideo({ source, title, eyebrow, labels }: { source: VideoSource; title: string; eyebrow: string; labels: VideoLabels }) {
   return (
-    <section className="relative h-[100svh] w-full overflow-hidden bg-canvas">
+    <section className="relative mx-auto h-[100svh] w-[80%] overflow-hidden bg-canvas">
       <div className="scroll-grow relative size-full overflow-hidden">
         <InlineVideo source={source} title={title} labels={labels} className="size-full">
           <div className="scroll-rise absolute inset-x-0 bottom-0 p-6 sm:p-12 lg:p-16">

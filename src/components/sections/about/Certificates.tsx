@@ -150,13 +150,13 @@ export function Certificates({ locale, items, viewLabel, closeLabel }: { locale:
 
           <div className="flex items-center gap-3">
             <button type="button" onClick={() => go(rtl ? 1 : -1)} aria-label={ui.common.prev} className="btn btn-glass grid size-12 place-items-center rounded-full">
-              <ArrowLeft className="relative z-10 size-5" />
+              <ArrowLeft className="relative z-10 size-5 rtl:rotate-180" />
             </button>
             <Button variant="primary" onClick={() => setOpen(active)} icon={<ZoomIn className="size-[55%]" />}>
               {viewLabel}
             </Button>
             <button type="button" onClick={() => go(rtl ? -1 : 1)} aria-label={ui.common.next} className="btn btn-glass grid size-12 place-items-center rounded-full">
-              <ArrowRight className="relative z-10 size-5" />
+              <ArrowRight className="relative z-10 size-5 rtl:rotate-180" />
             </button>
           </div>
 

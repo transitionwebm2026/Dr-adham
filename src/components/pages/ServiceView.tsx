@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, CircleCheck, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, CircleCheck, Plus, Sparkles } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { getUI } from "@/i18n/ui";
 import { useCmsData, useLinks } from "@/hooks/useCmsData";
 import { JsonLd, procedureLd } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
-import { FAQSection } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { NotFoundBlock } from "@/components/pages/NotFoundBlock";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -17,13 +17,23 @@ import { Ambient } from "@/components/ui/Decor";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { ScrollTilt } from "@/components/motion/ScrollTilt";
-import { pad2 } from "@/lib/utils";
+import { cn, pad2 } from "@/lib/utils";
+
+/** Steps grid columns, picked so a short last row never ends up as one lonely orphan card: 5 → 3+2, 6 → 3+3. */
+const STEPS_COLS: Record<number, string> = {
+  1: "lg:grid-cols-1",
+  2: "lg:grid-cols-2",
+  3: "lg:grid-cols-3",
+  4: "lg:grid-cols-4",
+};
+const stepsColsClass = (n: number) => STEPS_COLS[n] ?? "lg:grid-cols-3";
 
 export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) {
   const { services, headings } = useCmsData();
   const links = useLinks(locale);
   const ui = getUI(locale);
   const s = services.find((x) => x.slug === slug);
+  const [openFaq, setOpenFaq] = useState(0 as number | null);
   if (!s) return <NotFoundBlock locale={locale} backPath="/services" label={ui.nav.services} />;
   const h = headings.serviceDetail;
   const related = services.filter((x) => x.slug !== s.slug).slice(0, 3);
@@ -113,7 +123,7 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
           <SectionHeading eyebrow={s.title[locale]} title={h.steps[locale]} dark />
           <div className="relative mt-14">
             <div aria-hidden className="absolute inset-x-0 top-7 hidden h-px bg-gradient-to-r from-sage-300/0 via-sage-300/50 to-sage-300/0 lg:block" />
-            <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" stagger={0.12}>
+            <RevealGroup className={cn("grid gap-6 sm:grid-cols-2", stepsColsClass(s.steps.length))} stagger={0.12}>
               {s.steps.map((st, i) => (
                 <RevealItem key={i}>
                   <div className="relative z-10 grid size-14 place-items-center rounded-full border border-sage-300/40 bg-plum-900 text-lg font-black text-sage-200 shadow-[0_0_0_8px_rgb(var(--c-plum))]">
@@ -130,24 +140,44 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
         </div>
       </section>
 
-      {/* Recovery + benefits */}
+      {/* FAQs + benefits */}
       <section className="section relative">
         <div className="container-x grid gap-14 lg:grid-cols-2">
           <div>
-            <SectionHeading eyebrow={h.recoveryTime[locale]} title={h.recovery[locale]} />
-            <ol className="relative mt-10 grid gap-4 border-s-2 border-dashed border-sage-300 ps-8">
-              {s.recovery.map((r, i) => (
-                <li key={i} className="relative">
-                  <span aria-hidden className="absolute -start-[2.65rem] top-5 size-4 rounded-full border-4 border-canvas bg-brand-600 shadow-[0_0_0_4px_rgb(var(--c-brand-deep)/0.2)]" />
-                  <Reveal delay={i * 0.08}>
-                    <div className="glass-slab rounded-[1.4rem] p-5">
-                      <p className="text-sm font-black text-brand-700">{r.time[locale]}</p>
-                      <p className="mt-1.5 text-plum-700">{r.text[locale]}</p>
+            <SectionHeading eyebrow={s.title[locale]} title={h.faqs[locale]} />
+            <div className="mt-10 grid gap-4">
+              {s.faqs.map((f, i) => {
+                const isOpen = openFaq === i;
+                return (
+                  <Reveal key={i} delay={i * 0.06}>
+                    <div className={cn("glass-slab overflow-hidden rounded-[1.4rem] transition-shadow duration-500", isOpen && "shadow-[0_2px_0_-1px_rgb(var(--c-accent)/0.9),0_14px_30px_-18px_rgb(var(--c-brand-deep)/0.5)]")}>
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : i)}
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center gap-4 px-5 py-5 text-start sm:px-6"
+                      >
+                        <span className="flex-1 text-[1.02rem] font-bold leading-snug text-plum-900 sm:text-lg">{f.q[locale]}</span>
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "grid size-10 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700 transition-all duration-500 ease-[var(--ease-spring)]",
+                            isOpen && "rotate-45 bg-sage-300 text-plum-900",
+                          )}
+                        >
+                          <Plus className="size-4" />
+                        </span>
+                      </button>
+                      <div className={cn("grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out-expo)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                        <div className="overflow-hidden">
+                          <p className="px-5 pb-6 text-plum-600 sm:px-6">{f.a[locale]}</p>
+                        </div>
+                      </div>
                     </div>
                   </Reveal>
-                </li>
-              ))}
-            </ol>
+                );
+              })}
+            </div>
           </div>
           <div>
             <SectionHeading eyebrow={s.title[locale]} title={h.benefits[locale]} />
@@ -164,8 +194,6 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
           </div>
         </div>
       </section>
-
-      <FAQSection locale={locale} items={s.faqs} title={h.faqs[locale]} />
 
       {/* Related */}
       <section className="section relative pt-0">

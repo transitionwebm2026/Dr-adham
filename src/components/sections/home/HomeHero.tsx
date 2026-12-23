@@ -38,7 +38,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
         <>
           {/* the doctor, full width of the hero (object-cover / centred); text stays on the start side */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={portrait} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 size-full object-cover object-center" />
+          <img src={portrait} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 size-full object-cover [object-position:50%_28%]" />
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-plum-950/90 via-plum-950/55 to-plum-950/25 lg:hidden" />
           <div aria-hidden className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-plum-950/90 via-plum-950/55 via-[45%] to-transparent to-[72%] rtl:bg-gradient-to-l lg:block" />
           <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-plum-950/70 to-transparent" />
