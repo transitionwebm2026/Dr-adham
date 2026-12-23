@@ -42,14 +42,28 @@ export function ContactView({ locale }: { locale: Locale }) {
       <section className="section relative isolate">
         <Ambient className="-z-10" />
         <div className="container-x grid gap-8 lg:grid-cols-12">
-          <Reveal variant="tilt" className="lg:col-span-8">
-            <BookingForm
-              t={ui.form}
-              whatsapp={site.whatsapp}
-              clinics={site.clinics.map((c) => ({ value: c.id, label: c.name[locale] }))}
-              services={services.map((s) => ({ value: s.slug, label: s.title[locale] }))}
-            />
-          </Reveal>
+          <div className="grid gap-8 lg:col-span-8">
+            <Reveal variant="tilt">
+              <BookingForm
+                t={ui.form}
+                whatsapp={site.whatsapp}
+                clinics={site.clinics.map((c) => ({ value: c.id, label: c.name[locale] }))}
+                services={services.map((s) => ({ value: s.slug, label: s.title[locale] }))}
+              />
+            </Reveal>
+
+            {/* the clinic map sits right under the form — on tall screens this is also what fills the column
+                when the sidebar's clinic list runs longer than the form, instead of leaving it blank */}
+            <Reveal variant="tilt">
+              <SectionHeading eyebrow={ui.contact.infoTitle} title={ui.contact.mapTitle} align="start" className="mb-6" />
+              <ClinicMap
+                title={ui.contact.mapTitle}
+                directionsLabel={ui.common.directions}
+                embedUrl={site.mapEmbedUrl}
+                clinics={site.clinics.map((c) => ({ id: c.id, name: c.name[locale], address: c.address[locale], lat: c.geo.lat, lng: c.geo.lng }))}
+              />
+            </Reveal>
+          </div>
 
           <RevealGroup className="grid content-start gap-5 lg:col-span-4" stagger={0.1}>
             <RevealItem>
@@ -111,20 +125,6 @@ export function ContactView({ locale }: { locale: Locale }) {
               </div>
             </RevealItem>
           </RevealGroup>
-        </div>
-      </section>
-
-      <section className="relative pb-8">
-        <div className="container-x">
-          <SectionHeading eyebrow={ui.contact.infoTitle} title={ui.contact.mapTitle} className="mb-10" />
-          <Reveal variant="tilt">
-            <ClinicMap
-              title={ui.contact.mapTitle}
-              directionsLabel={ui.common.directions}
-              embedUrl={site.mapEmbedUrl}
-              clinics={site.clinics.map((c) => ({ id: c.id, name: c.name[locale], address: c.address[locale], lat: c.geo.lat, lng: c.geo.lng }))}
-            />
-          </Reveal>
         </div>
       </section>
 
