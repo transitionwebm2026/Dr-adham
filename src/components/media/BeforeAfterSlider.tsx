@@ -69,7 +69,7 @@ export function BeforeAfterSlider({
 
       {/* before (clipped to the start side) — cooler and flatter, with a scan grid */}
       <div className="absolute inset-0" style={{ clipPath: clip }}>
-        <div className="size-full [filter:saturate(0.55)_brightness(0.92)]">
+        <div className="size-full [filter:saturate(0.6)_brightness(1.12)]">
           <Visual src={before} alt={`${alt} — ${labels.before}`} tone="plum" />
         </div>
         <div aria-hidden className="grid-lines absolute inset-0 opacity-50" />

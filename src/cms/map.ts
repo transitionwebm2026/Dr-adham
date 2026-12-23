@@ -178,6 +178,7 @@ export function buildCms(raw: RawTables): CmsData {
       text: l10(r, "description", empty),
       before: r.before_image_url || undefined,
       after: r.after_image_url || undefined,
+      image: r.image_url || undefined,
       home: Boolean(r.is_featured_on_home),
     }));
   if (raw.articles)

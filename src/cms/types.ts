@@ -72,6 +72,8 @@ export type BeforeAfterItem = {
   text: L10n;
   before?: string;
   after?: string;
+  /** Single standalone showcase image (e.g. a 3D scan) — shown instead of the before/after slider when set. */
+  image?: string;
   home: boolean;
 };
 export type TimelineItem = { year: string; title: L10n; place: L10n; text: L10n };

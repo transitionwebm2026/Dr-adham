@@ -52,6 +52,7 @@ const en = {
     compareLabel: "Compare before and after",
     viewProcedure: "View the procedure",
     resultsNote: "Results vary from case to case. The right plan is set after your examination and imaging.",
+    digitalImaging: "3D digital imaging",
   },
   footer: {
     about:
@@ -165,6 +166,7 @@ const ar: UI = {
     compareLabel: "قارن بين قبل وبعد",
     viewProcedure: "عرض الإجراء",
     resultsNote: "النتائج تختلف من حالة لأخرى، وتُحدَّد خطة العلاج المناسبة بعد الفحص والأشعة.",
+    digitalImaging: "تصوير رقمي ثلاثي الأبعاد",
   },
   footer: {
     about:

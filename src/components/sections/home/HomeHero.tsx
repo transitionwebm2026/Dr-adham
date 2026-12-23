@@ -54,7 +54,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
               {p.eyebrow[locale]}
             </p>
           )}
-          <h1 className="display text-[clamp(2.6rem,6.6vw,5.4rem)] text-canvas [perspective:800px]">
+          <h1 className="display text-[clamp(1.75rem,3.8vw,3.2rem)] text-canvas [perspective:800px]">
             <Words key={p.title[locale]} text={p.title[locale] || site.name[locale]} />
           </h1>
 

@@ -555,14 +555,15 @@ export const expertise: { icon: IconName; slug: string; title: L10n; text: L10n;
 
 /* ───────── Before & After (TODO(client): replace the placeholders with real, consented case photos) ─────────
  * `before` / `after`: image paths under /public (e.g. "/images/cases/ortho-1-before.webp"). Same framing and size for both.
+ * `image`: a single standalone showcase image (e.g. a 3D scan) shown instead of the before/after slider.
  * Empty = branded artwork. The first 3 appear on the Home page; the first one is the featured case on /before-after. */
-export const beforeAfter: { id: string; service: string; title: L10n; text: L10n; before?: string; after?: string }[] = [
+export const beforeAfter: { id: string; service: string; title: L10n; text: L10n; before?: string; after?: string; image?: string }[] = [
   { id: "ortho", service: "orthognathic-surgery", title: { ar: "تصحيح عدم تناسق الفكين", en: "Correcting jaw asymmetry" }, text: { ar: "جراحة تقويم الفكين لتحسين الإطباق وتوازن ملامح الوجه.", en: "Orthognathic surgery to improve the bite and balance the face." } },
   { id: "implants", service: "dental-implants", title: { ar: "زراعة فك كامل", en: "Full-arch implants" }, text: { ar: "استعادة الأسنان والوظيفة بزراعة ثابتة بتخطيط رقمي دقيق.", en: "Restoring teeth and function with fixed implants and precise digital planning." } },
   { id: "chin", service: "genioplasty", title: { ar: "تجميل الذقن", en: "Chin contouring" }, text: { ar: "إعادة تشكيل الذقن لتناسق أفضل مع باقي ملامح الوجه.", en: "Reshaping the chin for better harmony with the rest of the face." } },
   { id: "trauma", service: "facial-trauma", title: { ar: "علاج كسور الوجه", en: "Facial fracture repair" }, text: { ar: "إعادة تثبيت عظام الوجه لاستعادة الشكل والوظيفة.", en: "Re-fixing facial bones to restore shape and function." } },
   { id: "zygoma", service: "zygomatic-implants", title: { ar: "زراعة الزيجوما", en: "Zygomatic implants" }, text: { ar: "حل للفك العلوي الضعيف دون الحاجة لترقيع عظام واسع.", en: "A solution for a weak upper jaw without extensive bone grafting." } },
-  { id: "graft", service: "bone-grafting-sinus-lift", title: { ar: "ترقيع العظام ورفع الجيب", en: "Bone graft & sinus lift" }, text: { ar: "تجهيز العظم لاستقبال الزرعات بثبات على المدى الطويل.", en: "Preparing the bone to hold implants securely for the long term." } },
+  { id: "ct-scan", service: "orthognathic-surgery", title: { ar: "تخطيط رقمي ثلاثي الأبعاد قبل الجراحة", en: "3D digital planning before surgery" }, text: { ar: "إعادة بناء مجسم ثلاثي الأبعاد للعظام من الأشعة المقطعية، لتخطيط دقيق للجراحة قبل البدء بها.", en: "A 3D reconstruction of the bone from CT imaging, for precise surgical planning before the procedure begins." }, image: "/images/cases/3d-ct-planning.png" },
 ];
 
 /* ───────── About: certificates (TODO(client): real certificate titles & scans) ───────── */

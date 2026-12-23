@@ -9,6 +9,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { BeforeAfterCard } from "@/components/sections/BeforeAfterCard";
 import { Ambient } from "@/components/ui/Decor";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { cn } from "@/lib/utils";
 
 export function BeforeAfterView({ locale }: { locale: Locale }) {
   const ui = getUI(locale);
@@ -41,9 +42,13 @@ export function BeforeAfterView({ locale }: { locale: Locale }) {
             </Reveal>
           )}
 
-          <RevealGroup className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10" stagger={0.12}>
+          <RevealGroup className="mt-10 flex flex-wrap justify-center gap-8 lg:gap-10" stagger={0.12}>
             {rest.map((c, i) => (
-              <RevealItem key={c.id} variant="stack" className={i % 3 === 1 ? "lg:translate-y-10" : undefined}>
+              <RevealItem
+                key={c.id}
+                variant="stack"
+                className={cn("w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.6667rem)]", i % 3 === 1 ? "lg:translate-y-10" : undefined)}
+              >
                 <BeforeAfterCard item={c} locale={locale} />
               </RevealItem>
             ))}

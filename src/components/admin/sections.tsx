@@ -646,7 +646,7 @@ export function MediaSection() {
         </Card>
       )}
       {tab === "ba" && (
-        <Card title="قبل وبعد" hint="ارفع صورتين بنفس الزاوية والحجم. أول 3 حالات مفعّلة تظهر في الرئيسية، وأول حالة هي المميزة في الصفحة. تأكّد من موافقة المريض على النشر.">
+        <Card title="قبل وبعد" hint="إمّا صورتا «قبل» و«بعد» بنفس الزاوية والحجم، أو — لحالة ليس لها مقارنة (مثل أشعة أو تخطيط رقمي) — «صورة مفردة» فقط فتظهر في كارت واحد بلا مقارنة. أول 3 حالات مفعّلة تظهر في الرئيسية، وأول حالة هي المميزة في الصفحة. تأكّد من موافقة المريض على النشر، ومن خلوّ الصورة من أي بيانات تُعرّف هويته (الاسم، تاريخ الميلاد، اسم المستشفى).">
           <CollectionEditor
             table="before_after"
             fields={[
@@ -654,14 +654,15 @@ export function MediaSection() {
               { type: "bitextarea", key: "description", label: "وصف مختصر", rows: 2 },
               { type: "image", key: "before_image_url", label: "صورة «قبل»", folder: "cases", aspect: "aspect-[4/5]" },
               { type: "image", key: "after_image_url", label: "صورة «بعد»", folder: "cases", aspect: "aspect-[4/5]" },
+              { type: "image", key: "image_url", label: "صورة مفردة (بديل عن قبل/بعد — لأشعة أو تخطيط رقمي)", folder: "cases", aspect: "aspect-[4/5]" },
               { type: "select", key: "service_slug", label: "رابط «شاهد الإجراء» يفتح", options: services },
               { type: "bool", key: "is_featured_on_home", label: "عرض في الصفحة الرئيسية" },
             ]}
             titleOf={(r) => r.title_ar}
             subtitleOf={(r) => r.title_en}
-            badgesOf={(r) => [!r.before_image_url || !r.after_image_url ? "ناقص صورة ⚠" : ""].filter(Boolean)}
+            badgesOf={(r) => [(!r.before_image_url || !r.after_image_url) && !r.image_url ? "ناقص صورة ⚠" : ""].filter(Boolean)}
             addLabel="إضافة حالة"
-            newRow={() => ({ service_slug: "", title_ar: "", title_en: "", description_ar: "", description_en: "", before_image_url: "", after_image_url: "", is_featured_on_home: false })}
+            newRow={() => ({ service_slug: "", title_ar: "", title_en: "", description_ar: "", description_en: "", before_image_url: "", after_image_url: "", image_url: "", is_featured_on_home: false })}
           />
         </Card>
       )}
