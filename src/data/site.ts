@@ -60,7 +60,7 @@ export const site = {
       },
       hours: { ar: "السبت – الخميس: 5 م – 10 م", en: "Sat – Thu: 5 PM – 10 PM" },
       phone: "+20 100 000 0000",
-      geo: { lat: 30.065786, lng: 31.3196279 },
+      geo: { lat: 30.0659486, lng: 31.3195756 },
     },
     {
       id: "assiut",
