@@ -49,23 +49,29 @@ export const site = {
     youtube: "", // TODO(client)
   },
 
-  /** TODO(client): real clinics, addresses, hours and map coordinates. */
+  /** TODO(client): confirm hours & phone per clinic. */
   clinics: [
     {
-      id: "cairo",
-      name: { ar: "عيادة القاهرة", en: "Cairo Clinic" },
-      address: { ar: "القاهرة، مصر — العنوان التفصيلي", en: "Cairo, Egypt — full address" },
+      id: "nasr-city",
+      name: { ar: "عيادة مدينة نصر", en: "Nasr City Clinic" },
+      address: {
+        ar: "مستشفى دار الفؤاد، شارع يوسف عباس، مدينة نصر، القاهرة",
+        en: "Dar Al Fouad Hospital, Youssef Abbas St., Nasr City, Cairo",
+      },
       hours: { ar: "السبت – الخميس: 5 م – 10 م", en: "Sat – Thu: 5 PM – 10 PM" },
       phone: "+20 100 000 0000",
-      geo: { lat: 30.0444, lng: 31.2357 },
+      geo: { lat: 30.065786, lng: 31.3196279 },
     },
     {
-      id: "giza",
-      name: { ar: "عيادة الجيزة", en: "Giza Clinic" },
-      address: { ar: "الجيزة، مصر — العنوان التفصيلي", en: "Giza, Egypt — full address" },
+      id: "assiut",
+      name: { ar: "عيادة أسيوط", en: "Assiut Clinic" },
+      address: {
+        ar: "عيادة سيميتري، شارع بين الجنايين، أسيوط",
+        en: "Symmetry Clinic, Bein El-Ganayen St., Assiut",
+      },
       hours: { ar: "الأحد – الأربعاء: 12 م – 4 م", en: "Sun – Wed: 12 PM – 4 PM" },
       phone: "+20 100 000 0000",
-      geo: { lat: 30.0131, lng: 31.2089 },
+      geo: { lat: 27.1800233, lng: 31.1864663 },
     },
   ] satisfies Clinic[],
 
